@@ -24,7 +24,7 @@ tracing.workspace = true
 # refuses, compiled out where the crate lets them be; see the Config in
 # wasm.rs). A wasmtime bump that adds a default feature is checked by hand
 # against this list.
-wasmtime = { version = "51.0.0", default-features = false, features = [
+wasmtime = { version = "51.0.1", default-features = false, features = [
     "addr2line",
     "anyhow",
     "async",
