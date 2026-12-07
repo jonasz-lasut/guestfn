@@ -2,3 +2,4 @@ _build/
 .mooncakes/
 fn.wasm
 wit/deps/
+pkg.generated.mbti

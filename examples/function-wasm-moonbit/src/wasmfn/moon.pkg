@@ -8,5 +8,6 @@ import {
   "moonbitlang/protobuf",
   "moonbitlang/protobuf/google/protobuf" @wkt,
   "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
   "moonbitlang/core/encoding/utf8",
 }

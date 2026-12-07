@@ -4,4 +4,4 @@ import {
   "jonasz-lasut/function-wasm-moonbit/interface/wasi/io/streams" @streams,
 }
 
-warnings = "-44-implicit_impl_as_method-deprecated_syntax-deprecated"
+warnings = "-44"

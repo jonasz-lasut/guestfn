@@ -1,5 +1,5 @@
 # What fn.wasm was built from. `make e2e.guest` writes this file after
 # it builds the module; crates/engine-wasm/tests/committed_guest.rs
 # fails when the sources or the module no longer match it.
-sources sha256:56fa849c85f3e9c64ea1bb2a33f3684b3f6570457493f783bf1fc6dd4c25666e
-fn.wasm sha256:b1e5117b136fb72103734b8d99c09ad6866c418ad282942b0bd7793b1ef736cc
+sources sha256:0e7a283b5a9b2d88fb33697ef34f6f9990039a4054dba1a09312eee14a0e3761
+fn.wasm sha256:174c677de119fd9cc265f9eaaca3ce4aed3ed2d25a2c54acb900561c4deb73f6

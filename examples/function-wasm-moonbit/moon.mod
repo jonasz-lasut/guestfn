@@ -7,5 +7,5 @@ source = "src"
 preferred_target = "wasm"
 
 import {
-  "moonbitlang/protobuf@0.1.3",
+  "moonbitlang/protobuf@0.2.0",
 }

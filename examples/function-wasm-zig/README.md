@@ -14,7 +14,7 @@ wasm-tools, no adapter download.
   `wasi:http/outgoing-handler@0.2.12` for the greeting fetch. `guestfn build` pulls
   the packages `guestfn.lock` pins into `wit/deps/`, which stays out of git. `zig build gen-bindings` runs
   [wit-bindgen](https://github.com/bytecodealliance/wit-bindgen)'s C
-  generator (`wit-bindgen-cli` 0.62.0) over it into `src/gen` - `function.h`,
+  generator (`wit-bindgen-cli` 0.64.0) over it into `src/gen` - `function.h`,
   `function.c` and `function_component_type.o`, the object carrying the
   component-type custom section `guestfn build` reads - checked in, so a
   plain `zig build` needs only zig. Zig reads the header through translate-c

@@ -3,7 +3,7 @@
 A [Crossplane](https://crossplane.io) composition function in
 [MoonBit](https://www.moonbitlang.com) on
 [ABI v2](https://github.com/jonasz-lasut/guestfn/blob/main/docs/abi-v2.md):
-a WebAssembly component of about 107 KB, compiled by `moon` and run by
+a WebAssembly component of about 147 KB, compiled by `moon` and run by
 [function-wasm](https://github.com/jonasz-lasut/guestfn). The one
 `moon` binary is the compiler, the build system, the test runner and the
 package fetcher; `guestfn build` embeds the world into the core module it
@@ -20,10 +20,10 @@ links and wraps that into the component - no wasm-tools, no adapter
   the packages `guestfn.lock` pins into `wit/deps/`, which stays out of git. It is `examples/function-wasm-c`'s
   `wit/`, byte for byte. `make gen-bindings` runs
   [wit-bindgen](https://github.com/bytecodealliance/wit-bindgen)'s MoonBit
-  generator (`wit-bindgen-cli` 0.62.0) over it into `src/`: `gen/` (the
-  export shims, `cabi_realloc` over MoonBit's allocator, and the `link`
-  section that names the core exports `run`, `cabi_post_run` and
-  `cabi_realloc`), `world/function/` (the typed `log` import) and
+  generator (`wit-bindgen-cli` 0.64.0) over it into `src/`: `gen/` (the
+  export shims and `cabi_realloc` over MoonBit's allocator, exported as the
+  core functions `run`, `cabi_post_run` and `cabi_realloc`),
+  `world/function/` (the typed `log` import) and
   `interface/wasi/*` (the WASI 0.2 bindings) - checked in, so a plain `moon
   build` needs only moon. The generator declares `run` in
   `src/gen/world/function/top.mbt` and leaves its body to the guest:
@@ -98,22 +98,21 @@ make render-check                   # example/xprin.yaml (xprin on PATH, or XPRI
 
 ## Toolchain
 
-Written and tested against `moon` 0.1.20260920 (`moonc` v0.10.14+7d59c7ec9,
-`moonrun` 0.1.20260920; the official installer,
+Written and tested against `moon` 0.1.20261207 (`moonc` v1.0.0-rc2+ca74ebe6d,
+`moonrun` 0.1.20261207; the official installer,
 `curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash`, into
 `~/.moon`, then `moon update` once: the installer does not fetch the
 registry index that resolves `moonbitlang/protobuf`; the render job pins
 the same release by checksum),
-`wit-bindgen-cli` 0.62.0 and `protoc-gen-mbt` 0.2.0 (`moonx
+`wit-bindgen-cli` 0.64.0 and `protoc-gen-mbt` 0.2.0 (`moonx
 moonbitlang/protoc-gen-mbt@0.2.0`, fetched on first use) with `protoc`
 3.x or newer for the regeneration targets only, and the
-`moonbitlang/protobuf` 0.1.3 runtime. Build: ~1 s for the 101 KB core
-module (`moon build`), 107 KB wrapped; the runtime compiles it in ~170 ms.
+`moonbitlang/protobuf` 0.2.0 runtime. Build: a 147 KB component.
 
 ## Gotchas
 
 - **Manifest format.** This moon writes `moon.mod` and `moon.pkg` (a plain
-  syntax). wit-bindgen 0.63.0 writes the generated packages' `moon.pkg`
+  syntax). wit-bindgen 0.64.0 writes the generated packages' `moon.pkg`
   in that format too, and the module file is the hand-written `moon.mod`.
   `moon fmt` reformats generated code, so `make lint` runs `moon fmt
   --check` over the hand-written packages only; after a regeneration,
@@ -126,14 +125,9 @@ module (`moon build`), 107 KB wrapped; the runtime compiles it in ~170 ms.
   links to a trap.
 - **Never `println`.** It imports `spectest.print_char`, which no host
   provides; log through `@wasmfn.info` and friends (the world's `log`).
-- **Deprecation noise, silenced per generated package.** The generated code
-  trips the deprecations this moonc added since its generators were written
-  (`derive(Show)`, implicit impl-as-method promotion), one warning per type:
-  some 240 per `moon check` or `moon build` otherwise. `make gen-bindings`
-  extends the `"warn-list": "-44"` wit-bindgen writes into every package with
-  their names, and `src/fnv1/moon.pkg` sets `warnings` by hand for
-  protoc-gen-mbt's codec. The hand-written packages keep every warning, and
-  are clean.
+- **Deprecation noise in the codec.** protoc-gen-mbt writes what this `moonc`
+  deprecates, one warning per message, so `src/fnv1/moon.pkg` sets
+  `warnings` by hand. The other packages are clean.
 - **Tests need the host injected.** `run_function` takes a `Host` struct of
   two functions; `hello_test.mbt` passes fakes. A test in a package that
   imports `src/wasmfn` would not instantiate on moonrun (the `log` import).

@@ -2,7 +2,7 @@ import {
   "jonasz-lasut/function-wasm-moonbit/gen/world/function" @function,
 }
 
-warnings = "-44-implicit_impl_as_method-deprecated_syntax-deprecated"
+warnings = "-44"
 
 pkgtype(kind: "foreign_library")
 
@@ -11,11 +11,6 @@ options(
     "wasm": {
       "export-memory-name": "memory",
       "heap-start-address": 16,
-      "exports": [
-        "mbt_ffi_cabi_realloc:cabi_realloc",
-        "wasmExportRun:run",
-        "wasmExportRunPostReturn:cabi_post_run"
-      ],
     },
   },
 )

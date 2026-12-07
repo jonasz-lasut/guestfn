@@ -3,7 +3,7 @@
 # moon update) on PATH and guestfn, which comes from this repository (cargo
 # run) and embeds the world (UTF-16) into the core module moon links and
 # wraps it into the component the runtime loads (no wasm-tools, no adapter).
-# wit-bindgen 0.63.0 is only needed to regenerate the checked-in bindings
+# wit-bindgen 0.64.0 is only needed to regenerate the checked-in bindings
 # (make gen-bindings) and protoc with protoc-gen-mbt 0.2.0 (run through
 # moonx, no install) the checked-in codec (make gen-proto). Render needs the
 # crossplane CLI and Docker. GUESTFN and FUNCTION_BIN (read by ../render.sh)
@@ -46,20 +46,12 @@ gen-proto: ## Regenerate src/fnv1 from proto/ (needs protoc; protoc-gen-mbt runs
 # the run slot beside the bindings) needs the glue imported there, so it is
 # written back after the generator; the generator writes each file's FFI
 # helpers in an order that changes from run to run, so sort-ffi.pl puts them
-# in one (the drift check in e2e-wasm.yml compares the result byte for byte); and
-# its code trips the deprecations this moonc added since (derive(Show),
-# implicit promotion of trait methods), one warning per type, so the
-# warnings = "-44" it writes into every package is extended with their
-# names - the hand-written packages keep every warning (src/fnv1's moon.pkg
-# does the same for protoc-gen-mbt's codec).
-GENERATED_WARN_LIST := -44-implicit_impl_as_method-deprecated_syntax-deprecated
-
-gen-bindings: wit-deps ## Regenerate the wit-bindgen output under src/ from wit/ (needs wit-bindgen 0.63.0)
+# in one (the drift check in e2e-wasm.yml compares the result byte for byte).
+gen-bindings: wit-deps ## Regenerate the wit-bindgen output under src/ from wit/ (needs wit-bindgen 0.64.0)
 	$(WIT_BINDGEN) moonbit wit --world function --out-dir src --ignore-module-file \
-		--project-name $(MODULE) --derive-show --derive-eq
-	printf 'import {\n  "$(MODULE)/wasmfn" @wasmfn,\n}\n\nwarnings = "$(GENERATED_WARN_LIST)"\n' \
+		--project-name $(MODULE) --derive-debug --derive-eq
+	printf 'import {\n  "$(MODULE)/wasmfn" @wasmfn,\n}\n\nwarnings = "-44"\n' \
 		> src/gen/world/function/moon.pkg
-	find src -name moon.pkg -exec perl -pi -e 's/^warnings = "-44"$$/warnings = "$(GENERATED_WARN_LIST)"/' {} +
 	find src -name 'ffi*.mbt' -exec perl sort-ffi.pl {} +
 
 render: build ## Start the runtime serving this directory and crossplane render example/
