@@ -673,8 +673,8 @@ jobs:
       WIT_BINDGEN_SHA256: ae58fb92f6ceecff1d602105f18ef6e7c4f2f9f4e27125467057e8b9fe6c22d4
       # The Odin release the example builds with (its README names it).
       # renovate: release-asset depName=odin-lang/Odin versioning=regex:^dev-(?<major>\d{4})-(?<minor>\d{2})$
-      ODIN_VERSION: dev-2026-11
-      ODIN_SHA256: 65c9f6e97d6f8a30930e151f270ce5aeaa98fe8b2ba49fe067394e2af04f7618
+      ODIN_VERSION: dev-2026-12
+      ODIN_SHA256: ba6a84b22abf05827792352b859a573ddca5c25c7fd1743ca9194609b11fec01
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
