@@ -537,17 +537,14 @@ vendor-docs-highlight: ## Re-vendor the docs site's highlight.js core and Cedar 
 # the rest is copied as it is. The C bindings (function.c, function.h,
 # function_component_type.o) stay where the generator writes them, in the
 # c, zig and odin examples: no template carries them.
-#
-# MoonBit is left out and stays at wit-bindgen 0.63.0: 0.64.0 writes
-# attributes the pinned moonc (0.10.14) does not read. Add it back with the
-# toolchain bump; until then regenerate it with a 0.63.0 wit-bindgen.
 GO_MODULE := github.com/jonasz-lasut/guestfn/examples/function-wasm-go
 GO_BINDINGS := crates/guestfn/templates/go/internal/bindings
-gen-bindings: tools ## Regenerate function-wasm-c's, function-wasm-zig's, function-wasm-odin's and function-wasm-go's wit-bindgen bindings with the pinned wit-bindgen, mirror the go ones into their template and refresh the goldens
+gen-bindings: tools ## Regenerate function-wasm-c's, function-wasm-zig's, function-wasm-odin's, function-wasm-go's and function-wasm-moonbit's wit-bindgen bindings with the pinned wit-bindgen, mirror the go ones into their template and refresh the goldens
 	$(WITH_TOOLS) $(MAKE) -C examples/function-wasm-c gen-bindings
 	$(WITH_TOOLS) $(MAKE) -C examples/function-wasm-zig gen-bindings
 	$(WITH_TOOLS) $(MAKE) -C examples/function-wasm-odin gen-bindings
 	$(WITH_TOOLS) $(MAKE) -C examples/function-wasm-go gen-bindings
+	$(WITH_TOOLS) $(MAKE) -C examples/function-wasm-moonbit gen-bindings
 	rm -rf $(GO_BINDINGS) && cp -R examples/function-wasm-go/internal/bindings $(GO_BINDINGS)
 	@set -e; \
 	for f in $$(find $(GO_BINDINGS) -name '*.go' -not -path '*/export_wit_world/*'); do \

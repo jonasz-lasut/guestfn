@@ -815,17 +815,17 @@ jobs:
       - build-tools
     env:
       # The toolchain release: moonc's version string names it on
-      # cli.moonbitlang.com (moon 0.1.20260920, moonc v0.10.14+7d59c7ec9),
+      # cli.moonbitlang.com (moon 0.1.20261207, moonc v1.0.0-rc2+ca74ebe6d),
       # the toolchain and its core as two tarballs the installer would fetch.
-      MOON_VERSION: 0.10.14+7d59c7ec9
-      MOON_SHA256: 9226694de9ff978db1ecf820b7710c4224e84ec7a76b19a222d96f0cd4e31b6a
-      MOON_CORE_SHA256: 6f18b8fdea18f85e628a75e4a1bd3977c5a5c9c6a836fd8824192b0e6bd91b14
+      MOON_VERSION: 1.0.0-rc2+ca74ebe6d
+      MOON_SHA256: bfc70b6806cc3f4bee8a15ef5ead4b74f152982801168cee663de4cc77d2d4ca
+      MOON_CORE_SHA256: 34512ac4ba2847b4c372424dd068baf82a862a7c103bedac259f5b977cff8b64
       # The wit-bindgen the bindings drift check regenerates with, as a
       # release binary pinned by checksum. The checked-in bindings' header
       # names the release that last changed them.
       # renovate: release-asset depName=bytecodealliance/wit-bindgen
-      WIT_BINDGEN_VERSION: v0.63.0
-      WIT_BINDGEN_SHA256: bf4efe883ab70d34a4740253911dda20caf895d58a003af58369506b04684cbe
+      WIT_BINDGEN_VERSION: v0.64.0
+      WIT_BINDGEN_SHA256: ae58fb92f6ceecff1d602105f18ef6e7c4f2f9f4e27125467057e8b9fe6c22d4
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

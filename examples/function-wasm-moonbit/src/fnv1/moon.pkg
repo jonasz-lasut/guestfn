@@ -1,7 +1,7 @@
-// protoc-gen-mbt 0.2.0 implements the protobuf runtime's traits the way
-// moonc now deprecates (implicit promotion of trait methods), one warning
-// per message; silenced until the generator follows the compiler.
-warnings = "-implicit_impl_as_method"
+// protoc-gen-mbt 0.2.0 writes what moonc now deprecates (implicit promotion
+// of trait methods, derive(...) after a type), one warning per message;
+// silenced until the generator follows the compiler.
+warnings = "-implicit_impl_as_method-deprecated_syntax"
 
 import {
   "moonbitlang/protobuf" @lib,

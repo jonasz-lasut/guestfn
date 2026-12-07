@@ -1,5 +1,5 @@
 #!/usr/bin/env perl
-# wit-bindgen's MoonBit generator (0.63.0) writes the `extern "wasm"` FFI
+# wit-bindgen's MoonBit generator (0.64.0) writes the `extern "wasm"` FFI
 # helpers of each ffi*.mbt, and the #doc(hidden) wrappers of the exports the
 # component links (wasmExportRun, wasmExportRunPostReturn), in hash order,
 # which differs from one run to the next, so the checked-in bindings would

@@ -73,7 +73,7 @@ fn drain(
 ) -> Result[Unit, String] {
   while true {
     match stream.blocking_read(read_chunk) {
-      Ok(chunk) => buf.write_bytes(Bytes::from_array(chunk[:])[:])
+      Ok(chunk) => buf.write_bytesview(Bytes::from_array(chunk[:])[:])
       Err(@streams.StreamError::Closed) => break
       Err(_) => return Err("reading the response body failed")
     }
@@ -88,7 +88,7 @@ fn drain(
 fn describe(code : @types.ErrorCode) -> String {
   match code {
     @types.ErrorCode::InternalError(Some(reason)) => reason
-    other => "wasi:http error-code \{other}"
+    other => "wasi:http error-code \{@debug.to_string(other)}"
   }
 }
 
