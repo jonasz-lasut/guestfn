@@ -21,7 +21,10 @@ for a rule that didn't exist before.
 - Each runtime flag's meaning and default.
 - The wording of refusals and fatal results, as the conformance goldens pin
   it (`crates/function/testdata/conformance/`). Operators grep logs and XR
-  conditions for these strings.
+  conditions for these strings. The promise covers the runtime's own words.
+  An error from a library, such as the reason after `keyless signature does
+  not verify against the trusted root: `, may change in any release, even
+  where a golden quotes it.
 - The module manifest (`guestfn.yaml`): its fields and what each requests.
 - The ABI v2 world, which has its own version (see [ABI v2](../abi-v2.md)).
 - The metric names and labels (`guestfn_*`, `grpc_server_*`).
