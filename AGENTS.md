@@ -168,7 +168,9 @@ crates/function-{wasm,oci}/Dockerfile[.dev]  the release image; the same around 
 - **Refusal wording is contract.** Errors that reach users are `String`s with
   the runtime's exact wording; route a new refusal through the existing
   phrasing patterns. Anything the runtime doesn't carry is refused with a
-  message naming it, never silently ignored.
+  message naming it, never silently ignored. A library's own error text,
+  quoted after the runtime's prefix, isn't contract: when a dependency bump
+  rewords it, re-record the golden.
 - **Admission and `function validate` stay in lockstep.** Crossplane never
   installs a function's Input CRD, so the runtime enforces every Input rule on
   every request (`admission::admit`, `from::from_composite`,

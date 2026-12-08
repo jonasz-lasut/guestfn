@@ -1127,7 +1127,7 @@ mod tests {
                 keyless_verifier(SigstoreInstance::PublicGood, true),
             ),
             &other,
-            "artifact mismatch",
+            "artifact does not match",
         );
     }
 

@@ -11,5 +11,7 @@ publish = false
 # workspace that runs inside the VM, packed into every initramfs.
 [dependencies]
 guestfn-oci-protocol = { path = "../oci-protocol" }
-libc = "0.2"
 serde_json.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
