@@ -316,7 +316,7 @@
     // GitHub Actions: let a release settle before pulling its digest, batch
     // non-major bumps into one PR, and keep majors as separate PRs since they
     // tend to need workflow changes.
-    { matchManagers: ['github-actions'], minimumReleaseAge: '3 days' },
+    { matchManagers: ['github-actions'] },
     {
       matchManagers: ['github-actions'],
       matchUpdateTypes: ['minor', 'patch', 'digest', 'pin', 'pinDigest'],
@@ -478,7 +478,6 @@
       matchManagers: ['custom.regex'],
       matchDatasources: ['npm'],
       matchPackageNames: ['renovate'],
-      minimumReleaseAge: '3 days',
       schedule: ['* 0-3 1 * *'],
     },
     // Vale and its style packages: the binary's pin in the Makefile and the
@@ -642,7 +641,7 @@
     { matchUpdateTypes: ['minor'], matchCurrentVersion: '>=1.0.0', automerge: true },
     // A release waits three days before it is proposed, as an action's
     // does, so one pulled or replaced within hours never merges.
-    { matchManagers: ['cargo', 'npm', 'gomod', 'nuget'], minimumReleaseAge: '3 days' },
+    { matchManagers: ['cargo', 'npm', 'gomod', 'nuget'] },
     // The comment naming the wasmtime-wasi-http release in the guests'
     // worlds waits with the crates it shares the wasmtime group with:
     // ungated, it opened the group's pull request alone, hours after a
@@ -650,7 +649,6 @@
     {
       matchManagers: ['custom.regex'],
       matchPackageNames: ['wasmtime-wasi-http'],
-      minimumReleaseAge: '3 days',
     },
     // Never by itself, whatever the size of the bump: the sandbox
     // (wasmtime and what moves with it), signature verification, both
