@@ -583,11 +583,11 @@
     // manager either: it moves by hand, with the generator pins in its
     // Makefile, at release time.
     //
-    // One batch, early on the 1st of the month. Renovate does not group lock
-    // file maintenance with other updates - a grouped one gets its own
-    // lock-file-maintenance- branch - so the batch is two PRs:
-    // renovate/examples (the Go examples and function-wasm-csharp) and
-    // renovate/lock-file-maintenance-examples (the four lockfiles). A major
+    // One batch, early on the 1st of the month: renovate/examples (the Go
+    // examples and function-wasm-csharp). Lock file maintenance is not part
+    // of it: Renovate does not group it with other updates, so it has its own
+    // renovate/lock-file-maintenance-examples branch, and the next rule takes
+    // it off the schedule. A major
     // rides in its batch instead of a PR of its own; the e2e:all label judges the whole.
     // A security update to a Go or .NET example dependency still opens at
     // once on its own branch: Renovate appends those rules after these, with
@@ -599,6 +599,9 @@
       schedule: ['* 0-3 1 * *'],
       separateMajorMinor: false,
     },
+    // Lock file maintenance runs whenever a lockfile is behind: this lifts
+    // both the monthly schedule above and Renovate's own weekly default.
+    { matchUpdateTypes: ['lockFileMaintenance'], schedule: ['at any time'] },
     // An indirect requirement's major version is its importer's choice: a
     // bump across it (yaml.v2 to yaml.v3, a /vN path) would replace a module
     // the build still imports instead of updating it. Lookup keeps majors
@@ -690,6 +693,9 @@
     // The build submodule moves the cluster tools of every end-to-end job.
     { matchManagers: ['git-submodules'], automerge: false },
     { matchFileNames: ['examples/**'], automerge: false },
+    // ...but for their lock file maintenance, which moves within the ranges
+    // the manifests state.
+    { matchUpdateTypes: ['lockFileMaintenance'], automerge: true },
     { matchUpdateTypes: ['major'], automerge: false },
   ],
 }
