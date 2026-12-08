@@ -95,7 +95,7 @@ schema for that field, and a commented `compositionPolicy` skeleton. The policy 
 
 ## What `guestfn push` publishes
 
-`guestfn push` produces a CNCF Wasm OCI artifact: one `application/wasm`
+`guestfn push` produces a CNCF-compliant WASM OCI artifact: one `application/wasm`
 layer, the manifest as an `application/vnd.guestfn.manifest.v1+json` layer
 when the project has one, a config object listing both digests in
 `layerDigests`, and the standard `org.opencontainers.image.*` annotations

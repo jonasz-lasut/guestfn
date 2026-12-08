@@ -1,0 +1,431 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "jonasz-lasut/function-wasm-moonbit/fnv1"
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) enum Capability {
+  CAPABILITY_UNSPECIFIED
+  CAPABILITY_CAPABILITIES
+  CAPABILITY_REQUIRED_RESOURCES
+  CAPABILITY_CREDENTIALS
+  CAPABILITY_CONDITIONS
+  CAPABILITY_REQUIRED_SCHEMAS
+  Unknown(@moonbitlang/protobuf.Enum)
+}
+pub fn Capability::from_enum(@moonbitlang/protobuf.Enum) -> Self
+pub fn Capability::to_enum(Self) -> @moonbitlang/protobuf.Enum
+pub impl Default for Capability
+pub impl @moonbitlang/protobuf.Sized for Capability
+
+#derive(Eq)
+pub(all) struct Condition {
+  mut type_ : String
+  mut status : Status
+  mut reason : String
+  mut message : String?
+  mut target : Target?
+}
+#alias(new, deprecated)
+pub fn Condition::Condition(String, Status, String, message? : String, target? : Target) -> Self
+pub impl Default for Condition
+pub impl @moonbitlang/protobuf.Read for Condition
+pub impl @moonbitlang/protobuf.Sized for Condition
+pub impl @moonbitlang/protobuf.Write for Condition
+
+#derive(Eq)
+pub(all) struct CredentialData {
+  mut data : Map[String, Bytes]
+}
+#alias(new, deprecated)
+pub fn CredentialData::CredentialData(Map[String, Bytes]) -> Self
+pub impl Default for CredentialData
+pub impl @moonbitlang/protobuf.Read for CredentialData
+pub impl @moonbitlang/protobuf.Sized for CredentialData
+pub impl @moonbitlang/protobuf.Write for CredentialData
+
+#derive(Eq)
+pub(all) struct CredentialData_DataEntry {
+  mut key : String
+  mut value : Bytes
+}
+#alias(new, deprecated)
+pub fn CredentialData_DataEntry::CredentialData_DataEntry(String, Bytes) -> Self
+pub impl Default for CredentialData_DataEntry
+pub impl @moonbitlang/protobuf.Read for CredentialData_DataEntry
+pub impl @moonbitlang/protobuf.Sized for CredentialData_DataEntry
+pub impl @moonbitlang/protobuf.Write for CredentialData_DataEntry
+
+#derive(Eq)
+pub(all) struct Credentials {
+  mut source : Credentials_Source
+}
+#alias(new, deprecated)
+pub fn Credentials::Credentials(source? : Credentials_Source) -> Self
+pub impl Default for Credentials
+pub impl @moonbitlang/protobuf.Read for Credentials
+pub impl @moonbitlang/protobuf.Sized for Credentials
+pub impl @moonbitlang/protobuf.Write for Credentials
+
+#derive(Eq)
+pub(all) enum Credentials_Source {
+  CredentialData(CredentialData)
+  NotSet
+}
+pub impl Default for Credentials_Source
+
+#derive(Eq)
+pub(all) struct MatchLabels {
+  mut labels : Map[String, String]
+}
+#alias(new, deprecated)
+pub fn MatchLabels::MatchLabels(Map[String, String]) -> Self
+pub impl Default for MatchLabels
+pub impl @moonbitlang/protobuf.Read for MatchLabels
+pub impl @moonbitlang/protobuf.Sized for MatchLabels
+pub impl @moonbitlang/protobuf.Write for MatchLabels
+
+#derive(Eq)
+pub(all) struct MatchLabels_LabelsEntry {
+  mut key : String
+  mut value : String
+}
+#alias(new, deprecated)
+pub fn MatchLabels_LabelsEntry::MatchLabels_LabelsEntry(String, String) -> Self
+pub impl Default for MatchLabels_LabelsEntry
+pub impl @moonbitlang/protobuf.Read for MatchLabels_LabelsEntry
+pub impl @moonbitlang/protobuf.Sized for MatchLabels_LabelsEntry
+pub impl @moonbitlang/protobuf.Write for MatchLabels_LabelsEntry
+
+#derive(Eq)
+pub(all) enum Ready {
+  READY_UNSPECIFIED
+  READY_TRUE
+  READY_FALSE
+  Unknown(@moonbitlang/protobuf.Enum)
+}
+pub fn Ready::from_enum(@moonbitlang/protobuf.Enum) -> Self
+pub fn Ready::to_enum(Self) -> @moonbitlang/protobuf.Enum
+pub impl Default for Ready
+pub impl @moonbitlang/protobuf.Sized for Ready
+
+#derive(Eq)
+pub(all) struct RequestMeta {
+  mut tag : String
+  mut capabilities : Array[Capability]
+}
+#alias(new, deprecated)
+pub fn RequestMeta::RequestMeta(String, Array[Capability]) -> Self
+pub impl Default for RequestMeta
+pub impl @moonbitlang/protobuf.Read for RequestMeta
+pub impl @moonbitlang/protobuf.Sized for RequestMeta
+pub impl @moonbitlang/protobuf.Write for RequestMeta
+
+#derive(Eq)
+pub(all) struct Requirements {
+  mut extra_resources : Map[String, ResourceSelector]
+  mut resources : Map[String, ResourceSelector]
+  mut schemas : Map[String, SchemaSelector]
+}
+#alias(new, deprecated)
+pub fn Requirements::Requirements(Map[String, ResourceSelector], Map[String, ResourceSelector], Map[String, SchemaSelector]) -> Self
+pub impl Default for Requirements
+pub impl @moonbitlang/protobuf.Read for Requirements
+pub impl @moonbitlang/protobuf.Sized for Requirements
+pub impl @moonbitlang/protobuf.Write for Requirements
+
+#derive(Eq)
+pub(all) struct Requirements_ExtraResourcesEntry {
+  mut key : String
+  mut value : ResourceSelector
+}
+#alias(new, deprecated)
+pub fn Requirements_ExtraResourcesEntry::Requirements_ExtraResourcesEntry(String, ResourceSelector) -> Self
+pub impl Default for Requirements_ExtraResourcesEntry
+pub impl @moonbitlang/protobuf.Read for Requirements_ExtraResourcesEntry
+pub impl @moonbitlang/protobuf.Sized for Requirements_ExtraResourcesEntry
+pub impl @moonbitlang/protobuf.Write for Requirements_ExtraResourcesEntry
+
+#derive(Eq)
+pub(all) struct Requirements_ResourcesEntry {
+  mut key : String
+  mut value : ResourceSelector
+}
+#alias(new, deprecated)
+pub fn Requirements_ResourcesEntry::Requirements_ResourcesEntry(String, ResourceSelector) -> Self
+pub impl Default for Requirements_ResourcesEntry
+pub impl @moonbitlang/protobuf.Read for Requirements_ResourcesEntry
+pub impl @moonbitlang/protobuf.Sized for Requirements_ResourcesEntry
+pub impl @moonbitlang/protobuf.Write for Requirements_ResourcesEntry
+
+#derive(Eq)
+pub(all) struct Requirements_SchemasEntry {
+  mut key : String
+  mut value : SchemaSelector
+}
+#alias(new, deprecated)
+pub fn Requirements_SchemasEntry::Requirements_SchemasEntry(String, SchemaSelector) -> Self
+pub impl Default for Requirements_SchemasEntry
+pub impl @moonbitlang/protobuf.Read for Requirements_SchemasEntry
+pub impl @moonbitlang/protobuf.Sized for Requirements_SchemasEntry
+pub impl @moonbitlang/protobuf.Write for Requirements_SchemasEntry
+
+#derive(Eq)
+pub(all) struct Resource {
+  mut resource : @moonbitlang/protobuf/google/protobuf.Struct?
+  mut connection_details : Map[String, Bytes]
+  mut ready : Ready
+}
+#alias(new, deprecated)
+pub fn Resource::Resource(resource? : @moonbitlang/protobuf/google/protobuf.Struct, Map[String, Bytes], Ready) -> Self
+pub impl Default for Resource
+pub impl @moonbitlang/protobuf.Read for Resource
+pub impl @moonbitlang/protobuf.Sized for Resource
+pub impl @moonbitlang/protobuf.Write for Resource
+
+#derive(Eq)
+pub(all) struct ResourceSelector {
+  mut api_version : String
+  mut kind : String
+  mut namespace_ : String?
+  mut match_ : ResourceSelector_Match
+}
+#alias(new, deprecated)
+pub fn ResourceSelector::ResourceSelector(String, String, namespace_? : String, match_? : ResourceSelector_Match) -> Self
+pub impl Default for ResourceSelector
+pub impl @moonbitlang/protobuf.Read for ResourceSelector
+pub impl @moonbitlang/protobuf.Sized for ResourceSelector
+pub impl @moonbitlang/protobuf.Write for ResourceSelector
+
+#derive(Eq)
+pub(all) enum ResourceSelector_Match {
+  MatchName(String)
+  MatchLabels(MatchLabels)
+  NotSet
+}
+pub impl Default for ResourceSelector_Match
+
+#derive(Eq)
+pub(all) struct Resource_ConnectionDetailsEntry {
+  mut key : String
+  mut value : Bytes
+}
+#alias(new, deprecated)
+pub fn Resource_ConnectionDetailsEntry::Resource_ConnectionDetailsEntry(String, Bytes) -> Self
+pub impl Default for Resource_ConnectionDetailsEntry
+pub impl @moonbitlang/protobuf.Read for Resource_ConnectionDetailsEntry
+pub impl @moonbitlang/protobuf.Sized for Resource_ConnectionDetailsEntry
+pub impl @moonbitlang/protobuf.Write for Resource_ConnectionDetailsEntry
+
+#derive(Eq)
+pub(all) struct Resources {
+  mut items : Array[Resource]
+}
+#alias(new, deprecated)
+pub fn Resources::Resources(Array[Resource]) -> Self
+pub impl Default for Resources
+pub impl @moonbitlang/protobuf.Read for Resources
+pub impl @moonbitlang/protobuf.Sized for Resources
+pub impl @moonbitlang/protobuf.Write for Resources
+
+#derive(Eq)
+pub(all) struct ResponseMeta {
+  mut tag : String
+  mut ttl : @moonbitlang/protobuf/google/protobuf.Duration?
+}
+#alias(new, deprecated)
+pub fn ResponseMeta::ResponseMeta(String, ttl? : @moonbitlang/protobuf/google/protobuf.Duration) -> Self
+pub impl Default for ResponseMeta
+pub impl @moonbitlang/protobuf.Read for ResponseMeta
+pub impl @moonbitlang/protobuf.Sized for ResponseMeta
+pub impl @moonbitlang/protobuf.Write for ResponseMeta
+
+#derive(Eq)
+pub(all) struct Result {
+  mut severity : Severity
+  mut message : String
+  mut reason : String?
+  mut target : Target?
+}
+#alias(new, deprecated)
+pub fn Result::Result(Severity, String, reason? : String, target? : Target) -> Self
+pub impl Default for Result
+pub impl @moonbitlang/protobuf.Read for Result
+pub impl @moonbitlang/protobuf.Sized for Result
+pub impl @moonbitlang/protobuf.Write for Result
+
+#derive(Eq)
+pub(all) struct RunFunctionRequest {
+  mut meta : RequestMeta?
+  mut observed : State?
+  mut desired : State?
+  mut input : @moonbitlang/protobuf/google/protobuf.Struct?
+  mut context : @moonbitlang/protobuf/google/protobuf.Struct?
+  mut extra_resources : Map[String, Resources]
+  mut credentials : Map[String, Credentials]
+  mut required_resources : Map[String, Resources]
+  mut required_schemas : Map[String, Schema]
+}
+#alias(new, deprecated)
+pub fn RunFunctionRequest::RunFunctionRequest(meta? : RequestMeta, observed? : State, desired? : State, input? : @moonbitlang/protobuf/google/protobuf.Struct, context? : @moonbitlang/protobuf/google/protobuf.Struct, Map[String, Resources], Map[String, Credentials], Map[String, Resources], Map[String, Schema]) -> Self
+pub impl Default for RunFunctionRequest
+pub impl @moonbitlang/protobuf.Read for RunFunctionRequest
+pub impl @moonbitlang/protobuf.Sized for RunFunctionRequest
+pub impl @moonbitlang/protobuf.Write for RunFunctionRequest
+
+#derive(Eq)
+pub(all) struct RunFunctionRequest_CredentialsEntry {
+  mut key : String
+  mut value : Credentials
+}
+#alias(new, deprecated)
+pub fn RunFunctionRequest_CredentialsEntry::RunFunctionRequest_CredentialsEntry(String, Credentials) -> Self
+pub impl Default for RunFunctionRequest_CredentialsEntry
+pub impl @moonbitlang/protobuf.Read for RunFunctionRequest_CredentialsEntry
+pub impl @moonbitlang/protobuf.Sized for RunFunctionRequest_CredentialsEntry
+pub impl @moonbitlang/protobuf.Write for RunFunctionRequest_CredentialsEntry
+
+#derive(Eq)
+pub(all) struct RunFunctionRequest_ExtraResourcesEntry {
+  mut key : String
+  mut value : Resources
+}
+#alias(new, deprecated)
+pub fn RunFunctionRequest_ExtraResourcesEntry::RunFunctionRequest_ExtraResourcesEntry(String, Resources) -> Self
+pub impl Default for RunFunctionRequest_ExtraResourcesEntry
+pub impl @moonbitlang/protobuf.Read for RunFunctionRequest_ExtraResourcesEntry
+pub impl @moonbitlang/protobuf.Sized for RunFunctionRequest_ExtraResourcesEntry
+pub impl @moonbitlang/protobuf.Write for RunFunctionRequest_ExtraResourcesEntry
+
+#derive(Eq)
+pub(all) struct RunFunctionRequest_RequiredResourcesEntry {
+  mut key : String
+  mut value : Resources
+}
+#alias(new, deprecated)
+pub fn RunFunctionRequest_RequiredResourcesEntry::RunFunctionRequest_RequiredResourcesEntry(String, Resources) -> Self
+pub impl Default for RunFunctionRequest_RequiredResourcesEntry
+pub impl @moonbitlang/protobuf.Read for RunFunctionRequest_RequiredResourcesEntry
+pub impl @moonbitlang/protobuf.Sized for RunFunctionRequest_RequiredResourcesEntry
+pub impl @moonbitlang/protobuf.Write for RunFunctionRequest_RequiredResourcesEntry
+
+#derive(Eq)
+pub(all) struct RunFunctionRequest_RequiredSchemasEntry {
+  mut key : String
+  mut value : Schema
+}
+#alias(new, deprecated)
+pub fn RunFunctionRequest_RequiredSchemasEntry::RunFunctionRequest_RequiredSchemasEntry(String, Schema) -> Self
+pub impl Default for RunFunctionRequest_RequiredSchemasEntry
+pub impl @moonbitlang/protobuf.Read for RunFunctionRequest_RequiredSchemasEntry
+pub impl @moonbitlang/protobuf.Sized for RunFunctionRequest_RequiredSchemasEntry
+pub impl @moonbitlang/protobuf.Write for RunFunctionRequest_RequiredSchemasEntry
+
+#derive(Eq)
+pub(all) struct RunFunctionResponse {
+  mut meta : ResponseMeta?
+  mut desired : State?
+  mut results : Array[Result]
+  mut context : @moonbitlang/protobuf/google/protobuf.Struct?
+  mut requirements : Requirements?
+  mut conditions : Array[Condition]
+  mut output : @moonbitlang/protobuf/google/protobuf.Struct?
+}
+#alias(new, deprecated)
+pub fn RunFunctionResponse::RunFunctionResponse(meta? : ResponseMeta, desired? : State, Array[Result], context? : @moonbitlang/protobuf/google/protobuf.Struct, requirements? : Requirements, Array[Condition], output? : @moonbitlang/protobuf/google/protobuf.Struct) -> Self
+pub impl Default for RunFunctionResponse
+pub impl @moonbitlang/protobuf.Read for RunFunctionResponse
+pub impl @moonbitlang/protobuf.Sized for RunFunctionResponse
+pub impl @moonbitlang/protobuf.Write for RunFunctionResponse
+
+#derive(Eq)
+pub(all) struct Schema {
+  mut openapi_v3 : @moonbitlang/protobuf/google/protobuf.Struct?
+}
+#alias(new, deprecated)
+pub fn Schema::Schema(openapi_v3? : @moonbitlang/protobuf/google/protobuf.Struct) -> Self
+pub impl Default for Schema
+pub impl @moonbitlang/protobuf.Read for Schema
+pub impl @moonbitlang/protobuf.Sized for Schema
+pub impl @moonbitlang/protobuf.Write for Schema
+
+#derive(Eq)
+pub(all) struct SchemaSelector {
+  mut api_version : String
+  mut kind : String
+}
+#alias(new, deprecated)
+pub fn SchemaSelector::SchemaSelector(String, String) -> Self
+pub impl Default for SchemaSelector
+pub impl @moonbitlang/protobuf.Read for SchemaSelector
+pub impl @moonbitlang/protobuf.Sized for SchemaSelector
+pub impl @moonbitlang/protobuf.Write for SchemaSelector
+
+#derive(Eq)
+pub(all) enum Severity {
+  SEVERITY_UNSPECIFIED
+  SEVERITY_FATAL
+  SEVERITY_WARNING
+  SEVERITY_NORMAL
+  Unknown(@moonbitlang/protobuf.Enum)
+}
+pub fn Severity::from_enum(@moonbitlang/protobuf.Enum) -> Self
+pub fn Severity::to_enum(Self) -> @moonbitlang/protobuf.Enum
+pub impl Default for Severity
+pub impl @moonbitlang/protobuf.Sized for Severity
+
+#derive(Eq)
+pub(all) struct State {
+  mut composite : Resource?
+  mut resources : Map[String, Resource]
+}
+#alias(new, deprecated)
+pub fn State::State(composite? : Resource, Map[String, Resource]) -> Self
+pub impl Default for State
+pub impl @moonbitlang/protobuf.Read for State
+pub impl @moonbitlang/protobuf.Sized for State
+pub impl @moonbitlang/protobuf.Write for State
+
+#derive(Eq)
+pub(all) struct State_ResourcesEntry {
+  mut key : String
+  mut value : Resource
+}
+#alias(new, deprecated)
+pub fn State_ResourcesEntry::State_ResourcesEntry(String, Resource) -> Self
+pub impl Default for State_ResourcesEntry
+pub impl @moonbitlang/protobuf.Read for State_ResourcesEntry
+pub impl @moonbitlang/protobuf.Sized for State_ResourcesEntry
+pub impl @moonbitlang/protobuf.Write for State_ResourcesEntry
+
+#derive(Eq)
+pub(all) enum Status {
+  STATUS_CONDITION_UNSPECIFIED
+  STATUS_CONDITION_UNKNOWN
+  STATUS_CONDITION_TRUE
+  STATUS_CONDITION_FALSE
+  Unknown(@moonbitlang/protobuf.Enum)
+}
+pub fn Status::from_enum(@moonbitlang/protobuf.Enum) -> Self
+pub fn Status::to_enum(Self) -> @moonbitlang/protobuf.Enum
+pub impl Default for Status
+pub impl @moonbitlang/protobuf.Sized for Status
+
+#derive(Eq)
+pub(all) enum Target {
+  TARGET_UNSPECIFIED
+  TARGET_COMPOSITE
+  TARGET_COMPOSITE_AND_CLAIM
+  Unknown(@moonbitlang/protobuf.Enum)
+}
+pub fn Target::from_enum(@moonbitlang/protobuf.Enum) -> Self
+pub fn Target::to_enum(Self) -> @moonbitlang/protobuf.Enum
+pub impl Default for Target
+pub impl @moonbitlang/protobuf.Sized for Target
+
+// Type aliases
+
+// Traits

@@ -51,8 +51,8 @@ for memory, restart with an empty cache and begin again.
 | one run, HTTP egress | per-run budgets, fixed at 16 requests, 4 MiB of request body, 4 MiB of response bytes, 5 redirects and a 10 s timeout per request | none | as stated | the request is answered with an error the guest reads; the run goes on |
 | HTTP egress rate | token bucket per module digest | `--egress-rate-limit-per-minute`, `--egress-rate-limit-burst` | off | a budget error the guest reads; the run goes on |
 
-The budget of a run is wall-clock time. The epoch deadline interrupts guest
-code alone. A guest suspended in a host call, such as a WASI clock or poll,
+The budget of a run is wall-clock time. The epoch deadline can interrupt
+guest code and nothing else. A guest suspended in a host call, such as a WASI clock or poll,
 executes nothing, and a wall-clock timer ends its run at the same deadline
 with the same message. The time a guest waits for the host's HTTP answer in
 `wasi:http` is credited back to both, once for sends that overlap, so a slow
@@ -77,9 +77,9 @@ describes the caches.
 
 The caller (Crossplane's reconcile workers) bounds concurrency unless the
 operator sets `--max-concurrent-runs`. The flag is off by default because a
-run's memory is capped per run and a semaphore adds head-of-line blocking. It
+run's memory is capped per run and a semaphore adds a head-of-line blocking. It
 exists for deployments where the caller's concurrency isn't the number to size
-for: more than one Crossplane instances or a large worker count sharing one runtime, or
+for: more than one Crossplane instance or a large worker count sharing one runtime, or
 a memory-tight pod where concurrent runs times `--module-memory-limit` must not
 be reachable.
 
