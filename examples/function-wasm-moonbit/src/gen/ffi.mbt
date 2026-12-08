@@ -25,17 +25,17 @@ dst_size : Int,
 }
 
 ///|
-#export_name("run")
-#doc(hidden)
-pub fn wasmExportRun(p0 : Int, p1 : Int) -> Int {
-      @function.wasmExportRun(p0, p1)
-}
-
-///|
 #export_name("cabi_post_run")
 #doc(hidden)
 pub fn wasmExportRunPostReturn(p0 : Int) -> Unit {
       @function.wasmExportRunPostReturn(p0)
+}
+
+///|
+#export_name("run")
+#doc(hidden)
+pub fn wasmExportRun(p0 : Int, p1 : Int) -> Int {
+      @function.wasmExportRun(p0, p1)
 }
 
 ///|

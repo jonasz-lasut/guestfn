@@ -24,10 +24,11 @@ for my $path (@ARGV) {
         if ($block =~ /^\/\/\/\|\n(?:#\w+\([^)]*\)\n)*extern "wasm" fn mbt_ffi_/) {
             push @helpers, $block;
         }
-        # An export wrapper: the hidden-doc marker over the pub fn the link
-        # section names. Its body may hold blank lines (the world package's
-        # does), so the function runs on to the block that closes it.
-        elsif ($block =~ /^(?:\/\/\/\|\n)?#doc\(hidden\)\npub fn wasmExport/) {
+        # An export wrapper: the hidden-doc marker over the pub fn, below
+        # its #export_name where the package exports it. Its body may hold
+        # blank lines (the world package's does), so the function runs on to
+        # the block that closes it.
+        elsif ($block =~ /^(?:\/\/\/\|\n)?(?:#export_name\("[^"]*"\)\n)?#doc\(hidden\)\npub fn wasmExport/) {
             $block .= "\n\n" . shift @blocks while @blocks && $block !~ /^\}\s*\z/m;
             push @wrappers, $block;
         }
