@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "jonasz-lasut/function-wasm-moonbit/wasmfn"
+
+// Values
+pub fn debug(String, Array[(String, String)]) -> Unit
+
+pub fn error(String, Array[(String, String)]) -> Unit
+
+pub fn get_text(String) -> Result[String, String]
+
+pub fn handle(FixedArray[Byte]) -> Result[FixedArray[Byte], String]
+
+pub fn info(String, Array[(String, String)]) -> Unit
+
+pub fn warn(String, Array[(String, String)]) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

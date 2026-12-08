@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "jonasz-lasut/function-wasm-moonbit/hello"
+
+import {
+  "jonasz-lasut/function-wasm-moonbit/fnv1",
+}
+
+// Values
+pub fn run_function(Host, @fnv1.RunFunctionRequest, @fnv1.RunFunctionResponse) -> Unit raise FunctionError
+
+// Errors
+pub(all) suberror FunctionError {
+  FunctionError(String)
+}
+
+// Types and methods
+pub(all) struct Host {
+  info : (String, Array[(String, String)]) -> Unit
+  get_text : (String) -> Result[String, String]
+}
+
+// Type aliases
+
+// Traits

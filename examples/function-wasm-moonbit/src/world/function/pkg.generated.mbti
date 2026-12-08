@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "jonasz-lasut/function-wasm-moonbit/world/function"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn log(LogLevel, String, Array[(String, String)]) -> Unit
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum LogLevel {
+  DEBUG
+  INFO
+  WARN
+  ERROR
+}
+#deprecated
+pub fn LogLevel::equal(Self, Self) -> Bool
+pub fn LogLevel::from(Int32) -> Self
+#deprecated
+pub fn LogLevel::not_equal(Self, Self) -> Bool
+pub fn LogLevel::ordinal(Self) -> Int32
+#deprecated
+pub fn LogLevel::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

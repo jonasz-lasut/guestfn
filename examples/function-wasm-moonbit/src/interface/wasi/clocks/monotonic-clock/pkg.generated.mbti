@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "jonasz-lasut/function-wasm-moonbit/interface/wasi/clocks/monotonic-clock"
+
+import {
+  "jonasz-lasut/function-wasm-moonbit/interface/wasi/io/poll",
+}
+
+// Values
+pub fn now() -> UInt64
+
+pub fn resolution() -> UInt64
+
+pub fn subscribe_duration(UInt64) -> @poll.Pollable
+
+pub fn subscribe_instant(UInt64) -> @poll.Pollable
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

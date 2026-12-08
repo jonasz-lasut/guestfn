@@ -48,7 +48,7 @@ A guest is a component targeting the WIT world `guestfn:function@1.0.0`:
 
 - It exports `run: async func(list<u8>) -> result<list<u8>, string>`.
   Protobuf `RunFunctionRequest` bytes go in and `RunFunctionResponse` bytes
-  come out, the same wire format ABI v1 used. The world isn't a typed WIT
+  come out, the same wire format that ABI v1 used. The world isn't a typed WIT
   mirror of the messages. WIT has no recursive types, so it can't express
   `Struct` or `Value`, and payload evolution stays Protobuf's job. The
   canonical ABI moves the memory, so a guest has no allocator export.
