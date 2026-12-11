@@ -42,7 +42,7 @@ env:
   # hack/fetch-verified.sh refuses another file. Renovate moves the version
   # alone, so its pull request needs the new checksum added by hand.
   XP_CHANNEL: stable
-  XP_VERSION: 'v2.5.0'
+  XP_VERSION: 'v2.5.1'
   XP_SHA256: 065dd6b40c9ea5fc71e49900d5c924cc0bec7f58375922ddbde6b402f292347e
 
   GHCR_IMAGE: ghcr.io/jonasz-lasut/${{ inputs.function }}
