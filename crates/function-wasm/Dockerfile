@@ -49,7 +49,7 @@ RUN --mount=target=.,rw \
 # distroless/cc-debian13 carried a dozen won't-fix libc6 CVEs) with a
 # nonroot user (65532), CA certificates and a writable /tmp for the caches.
 # Renovate pins and bumps the digest.
-FROM cgr.dev/chainguard/glibc-dynamic:latest@sha256:4f076ea9e26eb05353ab8aa0af7c43f0f6086152a52dc30b212dbdd7147565c3 AS image
+FROM cgr.dev/chainguard/glibc-dynamic:latest@sha256:919b768a3ae235c639044797d63c217ccc268d0e4555d706610cd7cc76980db9 AS image
 WORKDIR /
 COPY --from=build /function /function
 EXPOSE 9443
