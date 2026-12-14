@@ -261,7 +261,7 @@ sandbox's own security fixes alone.
 
 ## Threats considered
 
-| threat | answer |
+| Threat | Answer |
 |---|---|
 | tag moved to malicious content | tags alone are refused; a tag next to a digest is decoration |
 | registry or CDN serves other bytes | manifest verified against the reference, layer against the manifest, module against the layer digest, twice (registry client, host) |

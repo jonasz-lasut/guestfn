@@ -34,7 +34,7 @@ tooling.
 `resource in Group::"apps"` true for every kind of the group. The context
 describes the selector:
 
-| attribute | present | value |
+| Attribute | Present | Value |
 |---|---|---|
 | `context.name` | for a match by name | the selector's `matchName` |
 | `context.labels` | for a match by labels | a record of the selector's labels, label keys as attributes, so `context.labels has team` and `context.labels["app.kubernetes.io/part-of"] == "x"` both read |

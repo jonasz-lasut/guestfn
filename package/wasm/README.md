@@ -93,7 +93,7 @@ Each scaffold produces an [ABI v2](../../docs/abi-v2.md) component with the
 same greeting function. The table lists the languages `guestfn init`
 scaffolds, with the toolchain, the scaffolded module's size and an example.
 
-| `guestfn init --lang` | toolchain | module size | example |
+| `guestfn init --lang` | Toolchain | Module size | Example |
 |---|---|---|---|
 | `go` (default) | Go + function-sdk-go | ~75 MB | [`examples/function-wasm-go`](../../examples/function-wasm-go) |
 | `rust` | Rust 1.100+, `wasm32-wasip3` | ~240 KB | [`examples/function-wasm-rust`](../../examples/function-wasm-rust) |

@@ -94,7 +94,7 @@ a `Sandbox` trait of its own with Firecracker behind it. Each package has
 a binary crate, `crates/function-wasm` and `crates/function-oci`, that
 hands the runtime its engine and the engine's flags:
 
-| package | engine | image contents beyond the binary | the node needs |
+| Package | Engine | Image contents beyond the binary | The node needs |
 |---|---|---|---|
 | `function-wasm` | Wasmtime | none | none |
 | `function-oci` | Firecracker | the Firecracker binary, the guest kernel, the init | `/dev/kvm` |
@@ -119,7 +119,7 @@ image's configured environment plus the bindings the manifest requested.
 The command starts a `FunctionRunnerService` server on port 9443, and the
 runtime calls `RunFunction` once that port accepts a connection:
 
-| part | content |
+| Part | Content |
 |---|---|
 | the request | the `RunFunctionRequest` the proxy forwards, as the component's `run` receives it. The engine takes the message and sends it with function-sdk-rust's generated client |
 | the response | the `RunFunctionResponse` the client decodes. The proxy adds `meta` when the guest omitted it, as today. Bytes that don't decode read as a status other than OK, `Internal`, in prost's words |
@@ -258,7 +258,7 @@ every run, so the packing is part of a run's latency. A CI runner measured
 it on 2026-11-13, 30 runs per cell in one job, with the engine's squashfs
 of each image written again with each of the other compressors:
 
-| image | packing | squashfs | written in | a booted run, median | a restored run, median |
+| Image | Packing | Size as squashfs | Written in | A booted run, median | A restored run, median |
 |---|---|---|---|---|---|
 | `function-oci-go`, 37.4 MiB | gzip | 12.20 MiB | 1450 ms | 552 ms | 448 ms |
 | | zstd 1 | 12.83 MiB | 137 ms | 434 ms | 333 ms |
@@ -398,7 +398,7 @@ prints the same admission verdicts as today.
 For an OCI module `guestfn` publishes and inspects, and the author
 scaffolds the project and builds the image (decision 12):
 
-| command | `oci@0.1` |
+| Command | `oci@0.1` |
 |---|---|
 | `guestfn build` | refuses an `oci@0.1` manifest: the command builds WebAssembly modules, and the author builds the image with `docker build` (or `buildx`) |
 | `guestfn push --image <ref@sha256:…>` | appends the manifest to the image the author pushed, as one more layer, and writes the image's digest into the manifest's `oci.image`. It doesn't read a module file |
@@ -483,7 +483,7 @@ The project is at 0.6, and the owner accepts the breaks below before 1.0
 (2026-11-05). The WebAssembly runtime's admission, wording, flags and
 metrics don't change otherwise.
 
-| today | after | who moves |
+| Today | After | Who moves |
 |---|---|---|
 | `wasmfn.yaml` | `guestfn.yaml` | the scaffolds, the examples, the goldens, `module.manifestPath` users |
 | `application/vnd.wasmfn.manifest.v1+json` | `application/vnd.guestfn.manifest.v1+json` | every published artifact, by a new push |

@@ -7,7 +7,7 @@ It's plain HTTP with no authentication: admit it from the scraper's namespace
 alone ([the side ports](../wasm/install.md#the-side-ports)). Probes are on
 [Readiness and warm-up](readiness.md).
 
-| metric | labels | meaning |
+| Metric | Labels | Meaning |
 |---|---|---|
 | `guestfn_module_requests_total` | `outcome` = `ok`, `refused`, `error`, `skipped` | requests by outcome |
 | `guestfn_module_run_duration_seconds` | `outcome` = `ok`, `error`, `timeout` | histogram of one guest run, instantiate to response; a wait for a run slot isn't part of it, and a request cut short while waiting for one isn't counted. For function-oci a run is the VM's boot or restore to the response: the runtime stops the VM after it has returned the response, and that time isn't part of the histogram |
@@ -68,7 +68,7 @@ The runtime serves the gRPC server series of the Prometheus gRPC interceptor, wi
 - `grpc_server_msg_received_total`
 - `grpc_server_msg_sent_total`
 
-Each is labelled `grpc_type`, `grpc_service` and `grpc_method`.
+Each is labeled `grpc_type`, `grpc_service` and `grpc_method`.
 
 Unary calls (`RunFunction`, health `Check`) alone are counted. Streaming methods (reflection, health `Watch`) exist from startup, at zero until the first call.
 

@@ -229,7 +229,7 @@ the scenarios:
 | `e2e:oci:examples` | `build (oci-go)` |
 
 A pull request with more than one of these labels runs their union. A
-labelled pull request runs again on every push until the label is removed,
+labeled pull request runs again on every push until the label is removed,
 and a newer commit cancels the run of the one before it. A pull request
 without an `e2e:` label doesn't run a scenario.
 
@@ -268,13 +268,13 @@ run and stays in progress until the scenarios have ended, so the commit
 doesn't count as passed on an earlier run's result while a run is still
 going. It then ends as the `e2e-verdict` job did. That job passes when no scenario was
 selected or every selected one passed. It fails when a selected scenario, or
-a build that scenario waited for, failed or was cancelled. On a labelled pull
+a build that scenario waited for, failed or was canceled. On a labeled pull
 request a new commit can't clear a failure, because the push starts the run
 again. The workflow reads the labels the pull request has when the run
 starts, so starting an old run again selects the current labels.
 
 Any label starts the workflow, an unrelated one such as `kind:bug` too. That
-run takes a concurrency group of its own, which keeps it from cancelling a
+run takes a concurrency group of its own, which keeps it from canceling a
 run in progress, and it doesn't run a scenario. Its `e2e-verdict` looks up
 the verdict the head commit already has
 (the latest `e2e-gate` check that ran to an end) and repeats it, so an

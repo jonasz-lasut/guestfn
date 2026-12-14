@@ -8,7 +8,7 @@ status below is each document's own. `make vale` checks this table and
 the book's contents against the status line of every record. A revised
 record fails the prose job until both say the same.
 
-| design record | status |
+| Design record | Status |
 |---|---|
 | [ABI v2 and the Rust host](../one-pager-abi-v2.md) | Implemented, revision 0.10 |
 | [Compiled-artifact cache key](../one-pager-cache-key.md) | Implemented, revision 1.0 |

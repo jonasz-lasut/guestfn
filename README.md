@@ -14,7 +14,7 @@ that run code supplied through a Composition step's Input, in a sandbox,
 instead of code built into the function's own package. One Rust workspace
 builds both:
 
-| function | runs | in | README |
+| Function | Runs | In | README |
 |---|---|---|---|
 | function-wasm | a WebAssembly component (`wasm@1.0`) | a [Wasmtime](https://wasmtime.dev) sandbox | [`package/wasm`](package/wasm/README.md) |
 | function-oci | an OCI image (`oci@0.1`) | a [Firecracker](https://firecracker-microvm.github.io) microVM, one per request | [`package/oci`](package/oci/README.md) |
