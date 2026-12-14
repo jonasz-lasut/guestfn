@@ -33,7 +33,7 @@ the names these rules use.
 
 ## The layers
 
-| layer | written by | actions it may use |
+| Layer | Written by | Actions it may use |
 |---|---|---|
 | operator policy | the operator | `usePrivateTmp`, `setEnv`, `spendCredential`, `grantEgress`, `composeResource`, `requireResource`, `requireSignature`, `trustSigner`, `dialAddress` |
 | composition policy | the composition author | `pullModule`, `spendCredential`, `usePrivateTmp`, `setEnv`, `grantEgress`, `composeResource`, `requireResource` |
@@ -55,7 +55,7 @@ XR-chosen module comes from, in what it's granted once chosen.
 The runtime decides each request for the principal `Request::"self"`, the caller
 of the step. Its attributes are strings:
 
-| attribute | value |
+| Attribute | Value |
 |---|---|
 | `principal.namespace` | the observed composite resource's `metadata.namespace` |
 | `principal.xrKind` | the observed composite resource's `kind` |
@@ -163,7 +163,7 @@ name whose first component has no dot or port and isn't `localhost`.
 Each action takes one resource type and a context. The table lists them and the
 notes below it cover what a cell can't:
 
-| action | layer | resource | context | what a matching `permit` grants |
+| Action | Layer | Resource | Context | What a matching `permit` grants |
 |---|---|---|---|---|
 | `pullModule` | composition | `Repository` | none | an XR-chosen source (`module.from`) may be fetched from that location, and an XR-chosen HTTP source's `manifestURL` is fenced by the same rules |
 | `spendCredential` | both | `Credential` | `repository`, for an XR-chosen pull credential alone | the credential an env binding reads, one a module reads whole (`requires.credentials`) or an XR-chosen module's pull credential |
@@ -491,7 +491,7 @@ ghcr.io/example/greeter@sha256:… requires …`) and the layer that refused it.
 `function validate` prints the same sentences under the step. This table gives
 the sentence for each `requires` entry, by who refuses it:
 
-| `requires` entry | no `--sandbox-policy-file` | the composition layer refuses | the operator layer refuses |
+| `requires` entry | No `--sandbox-policy-file` | The composition layer refuses | The operator layer refuses |
 |---|---|---|---|
 | `requires.filesystem.privateTmp` | `requires a private /tmp (requires.filesystem.privateTmp), but the runtime has no --sandbox-policy-file, which is required to grant sandbox capabilities` | `requires a private /tmp (requires.filesystem.privateTmp), which the compositionPolicy does not permit for this request` | `requires a private /tmp (requires.filesystem.privateTmp), which the operator policy (--sandbox-policy-file) does not permit for this request` |
 | `requires.egress.http[i]`, per method | `requires egress (requires.egress.http), but the runtime has no --sandbox-policy-file, which is required to grant egress (grantEgress)` | `requires egress GET to host "api.example.com" (requires.egress.http[0]), which the compositionPolicy does not permit` | `requires egress GET to host "api.example.com" (requires.egress.http[0]), which the operator policy (--sandbox-policy-file) does not permit` |

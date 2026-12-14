@@ -154,7 +154,7 @@ memory before it boots.
 `function-oci` takes `function-wasm`'s flags
 ([Runtime flags](../operators/runtime-flags.md)) with the same defaults, and these:
 
-| flag | env | default | what |
+| Flag | Environment variable | Default | What |
 |---|---|---|---|
 | `--vmm-binary-path` | `VMM_BINARY_PATH` | `/usr/lib/guestfn/firecracker` | the Firecracker binary |
 | `--guest-kernel-path` | `GUEST_KERNEL_PATH` | `/usr/lib/guestfn/vmlinux` | the guest kernel, an uncompressed `vmlinux` |

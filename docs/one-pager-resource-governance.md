@@ -33,7 +33,7 @@ for memory, restart with an empty cache and begin again.
 
 ## The model
 
-| dimension | bound | flag or Input field | default | at the bound |
+| Dimension | Bound | Flag or Input field | Default | At the bound |
 |---|---|---|---|---|
 | one run, wall clock | epoch deadline over guest code and a wall-clock timer over a guest suspended in a host call, or the request's gRPC deadline when that's sooner | `--module-timeout`; `limits.timeout` narrows it | 30 s | the run is interrupted and the fatal result states the module and the budget |
 | one run, guest memory | Wasmtime store limiter over the run's linear memories and tables together, a host pointer per table element | `--module-memory-limit`; `limits.memory` narrows it | 512 MB | `memory.grow` or `table.grow` fails and the guest decides; counted in `memory_denials_total{reason="limit"}` |

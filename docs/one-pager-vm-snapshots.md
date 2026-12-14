@@ -160,7 +160,7 @@ Firecracker 1.17.0, the pinned 6.18 guest kernel, one vCPU, the default
 512 MiB limit and with it a 576 MiB VM, the echo fixture, 30 runs for each
 path after one warm-up run.
 
-| | boot | restore |
+| | Boot | Restore |
 |---|---|---|
 | the whole run, median | 1123 ms | 250 ms |
 | the fastest and the slowest run | 1112 and 1152 ms | 241 and 256 ms |

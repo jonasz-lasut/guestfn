@@ -36,7 +36,7 @@ cosign 3 stores a signature as a Sigstore bundle: a DSSE envelope around an
 in-toto statement whose subject is the module's manifest digest, pushed as an
 OCI 1.1 referrer of that manifest. The runtime lists the referrers through
 the registry's referrers API. Where the registry has none (GHCR,
-`registry:3`), it reads the `sha256-<hex>` tag index cosign maintains, with
+`registry:3`), it reads the `sha256-<hex>` tag index that cosign maintains, with
 the same credentials as the pull.
 
 A module is signed when one bundle verifies with a configured key and its

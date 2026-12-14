@@ -161,7 +161,7 @@ loads an OCI manifest layer, so the three-layer decision is identical. For a `mo
 ## `limits` and per-composition budgets
 
 The ceilings are global (`--module-timeout`, `--module-memory-limit`), so a
-trusted internal module and a tenant's labelling module would get the same
+trusted internal module and a tenant's labeling module would get the same
 budget. The operator sets the ceiling and the Composition requests less, so
 the Input has a top-level `limits`, read from the Input alone (an XR author
 must not widen a budget). `admission::admit` checks each value against its

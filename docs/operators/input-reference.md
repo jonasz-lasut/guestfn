@@ -40,7 +40,7 @@ two Cedar layers, described under [Capabilities](#capabilities).
 
 The fields are:
 
-| field | type | description |
+| Field | Type | Description |
 |---|---|---|
 | `module` | object | Required. Where the module comes from |
 | `module.type` | string | Required. `OCI`, `HTTP` or `Path`. One of the object it names (`oci`, `http`, `path`) or `module.from` is set, not both, and no object of another type may be present. With `function-oci` the type is `OCI` alone: an OCI module is an image pulled from a registry, never a file or a URL |

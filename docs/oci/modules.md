@@ -16,7 +16,7 @@ and command once per request, as the image's configured user, in its
 configured working directory, with its configured environment, and calls
 `RunFunction` once the port accepts a connection.
 
-| part | content |
+| Part | Content |
 |---|---|
 | the request | the bytes the runtime received, unchanged |
 | the response | returned unchanged. The runtime appends `meta` when the response leaves it out |

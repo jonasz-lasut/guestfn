@@ -8,7 +8,7 @@ The binary has two subcommands, `serve` and [`validate`](../guests/validate.md).
 
 These flags set the ceilings that a step's `limits` can't exceed ([Input reference](input-reference.md)) and where `path` sources come from.
 
-| flag | env | default | `validate` | purpose |
+| Flag | Environment variable | Default | `validate` | Purpose |
 |---|---|---|---|---|
 | `--module-dir` | `MODULE_DIR` | unset | yes | directory served for `path` sources; unset refuses them |
 | `--module-size-limit` | `MODULE_SIZE_LIMIT` | `128 MB` | yes | largest module accepted; an image's layers may unpack to eight times it on function-oci |
@@ -21,7 +21,7 @@ These flags set the ceilings that a step's `limits` can't exceed ([Input referen
 
 By default nothing is bounded: concurrency is the caller's, set by Crossplane's reconcile workers.
 
-| flag | env | default | `validate` | purpose |
+| Flag | Environment variable | Default | `validate` | Purpose |
 |---|---|---|---|---|
 | `--max-concurrent-runs` | `MAX_CONCURRENT_RUNS` | `0` (unbounded) | no | module runs executing at once; a request that can't get a slot before its deadline is a fatal result (`waiting for a run slot: deadline exceeded`) and never ran |
 | `--max-total-run-memory` | `MAX_TOTAL_RUN_MEMORY` | `0` (unbounded) | no | total memory budget in MB across running modules, linear memories and tables together; see below |
@@ -34,7 +34,7 @@ A component reserves nothing up front. The runtime charges each memory or table 
 
 Compiled modules are cached in memory, and fetched modules and compiled artifacts on disk. See [Cache storage](#cache-storage) for the directory.
 
-| flag | env | default | `validate` | purpose |
+| Flag | Environment variable | Default | `validate` | Purpose |
 |---|---|---|---|---|
 | `--enable-memory-cache` | `ENABLE_MEMORY_CACHE` | `true` | no | keep compiled modules in memory between requests; the flag takes a value, and with `--enable-memory-cache=false` each request maps the compiled artifact from disk and releases it afterward |
 | `--max-cached-modules` | `MAX_CACHED_MODULES` | `0` (unbounded) | no | most compiled modules resident at once; past it the module idle longest is dropped, freed once its last run ends |
@@ -45,7 +45,7 @@ Compiled modules are cached in memory, and fetched modules and compiled artifact
 
 These flags set which module signatures the runtime accepts. [Signatures](signatures.md) explains each mode and how they combine.
 
-| flag | env | default | `validate` | purpose |
+| Flag | Environment variable | Default | `validate` | Purpose |
 |---|---|---|---|---|
 | `--cosign-key` | `COSIGN_KEY` | unset | yes | PEM file of cosign public keys for key-based cosign 3 signatures |
 | `--cosign-trusted-root` | `COSIGN_TRUSTED_ROOT` | unset | yes | Sigstore `trusted_root.json` that verifies keyless signatures offline; excludes `--cosign-trust-instance` |
@@ -56,7 +56,7 @@ These flags set which module signatures the runtime accepts. [Signatures](signat
 
 See [Operator grant policy](grant-policy.md) for writing and mounting the policy and [HTTP egress](http-egress.md) for the egress budgets.
 
-| flag | env | default | `validate` | purpose |
+| Flag | Environment variable | Default | `validate` | Purpose |
 |---|---|---|---|---|
 | `--sandbox-policy-file` | `SANDBOX_POLICY_FILE` | unset | yes | [Cedar](https://www.cedarpolicy.com) document holding the operator's grant policy; unset, every sandbox capability is refused. Compiled once at startup: restart to reload |
 | `--egress-rate-limit-per-minute` | `EGRESS_RATE_LIMIT_PER_MINUTE` | `0` (off) | yes | sustained egress requests per minute per module digest, as a process-wide token bucket |
@@ -64,9 +64,9 @@ See [Operator grant policy](grant-policy.md) for writing and mounting the policy
 
 ## Health and metrics
 
-Both endpoints are plain HTTP, because the function port speaks mTLS. [Readiness and warm-up](readiness.md) covers wiring probes.
+Both endpoints are plain HTTP, because the function port speaks mTLS. [Readiness and warm-up](readiness.md) explains how to wire probes.
 
-| flag | env | default | `validate` | purpose |
+| Flag | Environment variable | Default | `validate` | Purpose |
 |---|---|---|---|---|
 | `--health-address` | `HEALTH_ADDRESS` | `:8081` | no | `/livez` and `/readyz` (503 while warming); empty disables them |
 | `--metrics-address` | `METRICS_ADDRESS` | `:8080` | no | Prometheus `/metrics` ([Metrics](metrics.md)); empty disables it |

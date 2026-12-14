@@ -13,11 +13,11 @@ world and never the language.
 these, the languages with an official `function-sdk-<lang>` under the
 `crossplane` GitHub organisation, and `guestfn build` detects the toolchain from the
 project. All four build an ABI v2 component. The guest suite runs them
-through the host on every pull request, and the example build jobs build,
-test and lint them on a pull request labelled `e2e:wasm:examples`. The sizes
+through the host on every pull request, and the `build (<lang>)` jobs compile,
+test and lint them on a pull request labeled `e2e:wasm:examples`. The sizes
 are of the built module.
 
-| `--lang` | example | toolchain | Protobuf codec | module size |
+| `--lang` | Example | Toolchain | Protobuf codec | Module size |
 |---|---|---|---|---|
 | `go` (default) | [`examples/function-wasm-go`](https://github.com/jonasz-lasut/guestfn/tree/main/examples/function-wasm-go) | Go | function-sdk-go's `request`/`response`/`resource` helpers | ~75 MB |
 | `rust` | [`examples/function-wasm-rust`](https://github.com/jonasz-lasut/guestfn/tree/main/examples/function-wasm-rust) | Rust 1.100+, target `wasm32-wasip3`, `cargo` and `protoc` | [prost](https://github.com/tokio-rs/prost) over the vendored proto | ~240 KB scaffolded, ~315 KB for the example |

@@ -68,7 +68,7 @@ The composition layer has two regimes, by capability:
   static source, one the Composition specifies itself, isn't judged by this
   layer: it's the composition author's own choice.
 
-| composition policy state | sandbox capability | `from` source fence | output fence |
+| Composition policy state | Sandbox capability | `from` source fence | Output fence |
 |---|---|---|---|
 | absent | permit | deny | permit |
 | present, no rule for the action | permit | deny | permit |
