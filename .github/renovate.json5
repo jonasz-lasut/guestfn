@@ -45,7 +45,8 @@
   // rules only; every other file they find stays disabled. pip_requirements
   // is not enabled at all: every requirements.txt is the python template's
   // pins - a plain file in the template too, which the manager would read
-  // and bump alone - and those move with the template at release.
+  // and bump alone - and those move with the template at release. The one
+  // pin that does not wait is protobuf, read by a custom manager below.
   enabledManagers: [
     'cargo',
     'github-actions',
@@ -158,6 +159,19 @@
         "# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)(?: versioning=(?<versioning>[^\\s]+))?(?: extractVersion=(?<extractVersion>[^\\s]+))?\\s+(?:PROTOC_VERSION|NANOPB_VERSION|RENOVATE_VERSION|WIT_BINDGEN_VERSION|PROVIDER_NOP_VERSION|lycheeVersion|version) ?(?::=|\\?=|:) ?'?(?<currentValue>[^'\\s]+)'?",
         '# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)(?: versioning=(?<versioning>[^\\s]+))?\\s+run: pip install [a-z]+==(?<currentValue>[^\\s]+)',
       ],
+    },
+    {
+      // The protobuf runtime the python codec loads on, which refuses a codec
+      // stamped by a newer protoc: protoc X.Y stamps 7.X.Y, so this pin moves
+      // in the protoc pull request. All three copies of the file are matched,
+      // so the template, its golden and the example stay identical.
+      customType: 'regex',
+      description: 'the protobuf runtime of the python template, its golden and its example',
+      managerFilePatterns: ['/^(crates/guestfn/(templates|testdata)/python|examples/function-wasm-python)/requirements\\.txt$/'],
+      matchStrings: ['protobuf==(?<currentValue>\\d+\\.\\d+\\.\\d+)'],
+      depNameTemplate: 'protobuf',
+      datasourceTemplate: 'pypi',
+      versioningTemplate: 'pep440',
     },
     {
       // The tools a workflow downloads as a GitHub release asset and holds
@@ -407,6 +421,13 @@
       enabled: true,
     },
 
+    // The python protobuf runtime, in every copy at once (its manager above).
+    {
+      matchManagers: ['custom.regex'],
+      matchDepNames: ['protobuf'],
+      enabled: true,
+    },
+
     // The one exception, and the reason it is safe: the vendored proto's
     // version header is the same dep in all sixteen copies, so Renovate
     // moves templates, goldens and examples in a single PR - the examples
@@ -467,7 +488,14 @@
       matchDepNames: ['bytecodealliance/wit-bindgen'],
       groupName: 'wit-bindgen',
     },
-    { matchManagers: ['custom.regex'], matchDepNames: ['protocolbuffers/protobuf'], groupName: 'protoc' },
+    // protoc's carries the python protobuf runtime too. A protoc major is a
+    // runtime minor, so majors stay in the group or the two would split.
+    {
+      matchManagers: ['custom.regex'],
+      matchDepNames: ['protocolbuffers/protobuf', 'protobuf'],
+      groupName: 'protoc',
+      separateMajorMinor: false,
+    },
     { matchManagers: ['custom.regex'], matchDepNames: ['nanopb'], groupName: 'nanopb' },
     // The build submodule follows crossplane/build's main branch, which
     // moves often: one pull request a month, with the examples batch.
@@ -571,9 +599,9 @@
       enabled: false,
     },
     // function-wasm-python's requirements.txt is the python template's: its
-    // componentize-py and protobuf pins move with the template at release
-    // time (the cut-release skill), never in this batch - pip_requirements
-    // is not an enabled manager.
+    // componentize-py pin moves with the template at release time (the
+    // cut-release skill), never in this batch - pip_requirements is not an
+    // enabled manager. Its protobuf pin moves with protoc.
     //
     // function-wasm-zig, function-wasm-c, function-wasm-cpp and function-wasm-odin name
     // their dependencies in build.zig.zon by URL and content hash, which no
@@ -686,6 +714,7 @@
         // The generators need what they wrote regenerated.
         'bytecodealliance/wit-bindgen',
         'protocolbuffers/protobuf',
+        'protobuf',
         'nanopb',
       ],
       automerge: false,

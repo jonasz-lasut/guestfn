@@ -124,9 +124,8 @@ requires grpc v1.83 or newer),
 the rust `Cargo.toml.tmpl`, the ts
 `package.json.tmpl`'s devDependency ranges (then `npm install` in
 `examples/function-wasm-ts` so its lockfile, which the template does not carry,
-satisfies them), and the python `requirements.txt` (componentize-py and
-protobuf; the protobuf runtime refuses a codec from a newer protoc, so its
-`7.X.Y` must not fall behind the root `Makefile`'s `PROTOC_VERSION` `X.Y`).
+satisfies them), and the python `requirements.txt` (componentize-py; its
+protobuf pin moves in Renovate's protoc pull request).
 The zig, c, cpp and odin examples' `build.zig.zon` (`zig fetch --save <url>`
 writes url and hash), which no Renovate manager reads either, move in the
 same pass (the zig and c templates retired in #264), and so does the

@@ -2,4 +2,4 @@
 # it builds the module; crates/engine-wasm/tests/committed_guest.rs
 # fails when the sources or the module no longer match it.
 sources sha256:0e7a283b5a9b2d88fb33697ef34f6f9990039a4054dba1a09312eee14a0e3761
-fn.wasm sha256:174c677de119fd9cc265f9eaaca3ce4aed3ed2d25a2c54acb900561c4deb73f6
+fn.wasm sha256:8f69ddbfab0e2440bd2f5c755472d0573f2b7125658ee97b88c6efb912247db8
