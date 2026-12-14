@@ -266,7 +266,7 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           # renovate: datasource=github-releases depName=protocolbuffers/protobuf versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$ extractVersion=^v(?<version>.+)$
-          version: '36.2'
+          version: '37.0'
 
       # The guest's Makefile names its wasm target (and a rust-toolchain.toml
       # beside it may pin the compiler), so the lint follows the guest's own
@@ -464,7 +464,7 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           # renovate: datasource=github-releases depName=protocolbuffers/protobuf versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$ extractVersion=^v(?<version>.+)$
-          version: '36.2'
+          version: '37.0'
 
       # The nanopb the codec drift check regenerates with. The checked-in
       # codec's header names the release that last changed it, and
@@ -592,7 +592,7 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           # renovate: datasource=github-releases depName=protocolbuffers/protobuf versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$ extractVersion=^v(?<version>.+)$
-          version: '36.2'
+          version: '37.0'
 
       # The nanopb the codec drift check regenerates with. The checked-in
       # codec's header names the release that last changed it, and
@@ -727,7 +727,7 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           # renovate: datasource=github-releases depName=protocolbuffers/protobuf versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$ extractVersion=^v(?<version>.+)$
-          version: '36.2'
+          version: '37.0'
 
       # The nanopb the codec drift check regenerates with. The checked-in
       # codec's header names the release that last changed it, and
@@ -888,7 +888,7 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           # renovate: datasource=github-releases depName=protocolbuffers/protobuf versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$ extractVersion=^v(?<version>.+)$
-          version: '36.2'
+          version: '37.0'
 
       # protoc-gen-mbt is not installed: the Makefile runs the pinned release
       # through moonx, which fetches it into ~/.moon's registry.
@@ -973,7 +973,7 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           # renovate: datasource=github-releases depName=protocolbuffers/protobuf versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$ extractVersion=^v(?<version>.+)$
-          version: '36.2'
+          version: '37.0'
 
       - name: Check Generated Codec
         working-directory: examples/function-wasm-ts
@@ -1043,7 +1043,7 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           # renovate: datasource=github-releases depName=protocolbuffers/protobuf versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$ extractVersion=^v(?<version>.+)$
-          version: '36.2'
+          version: '37.0'
 
       - name: Check Generated Codec
         working-directory: examples/function-wasm-python
@@ -1121,7 +1121,7 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           # renovate: datasource=github-releases depName=protocolbuffers/protobuf versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$ extractVersion=^v(?<version>.+)$
-          version: '36.2'
+          version: '37.0'
 
       - name: Check Generated Codec
         working-directory: examples/function-wasm-csharp

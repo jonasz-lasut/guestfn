@@ -408,13 +408,14 @@ e2e.guest:
 # protoc stamps its version into the Python codec, which refuses to load on a
 # protobuf runtime older than that stamp, so
 # PROTOC_VERSION must not pass the runtime the python template's
-# requirements.txt pins (function-wasm-python's is the same file). NANOPB_VERSION is
+# requirements.txt pins (function-wasm-python's is the same file): protoc X.Y
+# wants protobuf 7.X, which Renovate moves in the protoc pull request. NANOPB_VERSION is
 # the nanopb release function-wasm-c's and function-wasm-odin's build.zig.zon compile and
 # e2e-wasm.yml's codec drift checks install. WIT_BINDGEN_VERSION is the
 # wit-bindgen-cli release that wrote function-wasm-c's, function-wasm-zig's, function-wasm-odin's and
 # function-wasm-go's checked-in bindings and e2e-wasm.yml's bindings drift checks install.
 # renovate: datasource=github-releases depName=protocolbuffers/protobuf versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$ extractVersion=^v(?<version>.+)$
-PROTOC_VERSION := 36.2
+PROTOC_VERSION := 37.0
 # renovate: datasource=pypi depName=nanopb versioning=pep440
 NANOPB_VERSION := 0.4.9.3
 # renovate: datasource=github-releases depName=bytecodealliance/wit-bindgen extractVersion=^v(?<version>.+)$
@@ -541,6 +542,7 @@ GO_MODULE := github.com/jonasz-lasut/guestfn/examples/function-wasm-go
 GO_BINDINGS := crates/guestfn/templates/go/internal/bindings
 gen-bindings: tools ## Regenerate function-wasm-c's, function-wasm-zig's, function-wasm-odin's, function-wasm-go's and function-wasm-moonbit's wit-bindgen bindings with the pinned wit-bindgen, mirror the go ones into their template and refresh the goldens
 	$(WITH_TOOLS) $(MAKE) -C examples/function-wasm-c gen-bindings
+	$(WITH_TOOLS) $(MAKE) -C examples/function-wasm-cpp gen-bindings
 	$(WITH_TOOLS) $(MAKE) -C examples/function-wasm-zig gen-bindings
 	$(WITH_TOOLS) $(MAKE) -C examples/function-wasm-odin gen-bindings
 	$(WITH_TOOLS) $(MAKE) -C examples/function-wasm-go gen-bindings

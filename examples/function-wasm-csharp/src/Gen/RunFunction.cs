@@ -153,102 +153,136 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
   #region Enums
-  /// <summary>
-  /// Capability indicates that Crossplane supports a particular feature.
-  /// Functions can check for capabilities to determine whether Crossplane will
-  /// honor a particular request or response field.
-  /// </summary>
+  /**
+   * <summary>
+   *  Capability indicates that Crossplane supports a particular feature.
+   *  Functions can check for capabilities to determine whether Crossplane will
+   *  honor a particular request or response field.
+   * </summary>
+   */
   public enum Capability {
     [pbr::OriginalName("CAPABILITY_UNSPECIFIED")] Unspecified = 0,
-    /// <summary>
-    /// Crossplane sends capabilities in RequestMeta. If this capability is
-    /// present, the function knows that if another capability is absent, it's
-    /// because Crossplane doesn't support it (not because Crossplane predates
-    /// capability advertisement). Added in Crossplane v2.2.
-    /// </summary>
+    /**
+     * <summary>
+     *  Crossplane sends capabilities in RequestMeta. If this capability is
+     *  present, the function knows that if another capability is absent, it's
+     *  because Crossplane doesn't support it (not because Crossplane predates
+     *  capability advertisement). Added in Crossplane v2.2.
+     * </summary>
+     */
     [pbr::OriginalName("CAPABILITY_CAPABILITIES")] Capabilities = 1,
-    /// <summary>
-    /// Crossplane supports the requirements.resources field. Functions can return
-    /// resource requirements and Crossplane will fetch the requested resources and
-    /// return them in required_resources. Added in Crossplane v1.15.
-    /// </summary>
+    /**
+     * <summary>
+     *  Crossplane supports the requirements.resources field. Functions can return
+     *  resource requirements and Crossplane will fetch the requested resources and
+     *  return them in required_resources. Added in Crossplane v1.15.
+     * </summary>
+     */
     [pbr::OriginalName("CAPABILITY_REQUIRED_RESOURCES")] RequiredResources = 2,
-    /// <summary>
-    /// Crossplane supports the credentials field. Functions can receive
-    /// credentials from secrets specified in the Composition. Added in Crossplane
-    /// v1.16.
-    /// </summary>
+    /**
+     * <summary>
+     *  Crossplane supports the credentials field. Functions can receive
+     *  credentials from secrets specified in the Composition. Added in Crossplane
+     *  v1.16.
+     * </summary>
+     */
     [pbr::OriginalName("CAPABILITY_CREDENTIALS")] Credentials = 3,
-    /// <summary>
-    /// Crossplane supports the conditions field. Functions can return status
-    /// conditions to be applied to the XR and optionally its claim. Added in
-    /// Crossplane v1.17.
-    /// </summary>
+    /**
+     * <summary>
+     *  Crossplane supports the conditions field. Functions can return status
+     *  conditions to be applied to the XR and optionally its claim. Added in
+     *  Crossplane v1.17.
+     * </summary>
+     */
     [pbr::OriginalName("CAPABILITY_CONDITIONS")] Conditions = 4,
-    /// <summary>
-    /// Crossplane supports the requirements.schemas field. Functions can request
-    /// OpenAPI schemas and Crossplane will return them in required_schemas. Added
-    /// in Crossplane v2.2.
-    /// </summary>
+    /**
+     * <summary>
+     *  Crossplane supports the requirements.schemas field. Functions can request
+     *  OpenAPI schemas and Crossplane will return them in required_schemas. Added
+     *  in Crossplane v2.2.
+     * </summary>
+     */
     [pbr::OriginalName("CAPABILITY_REQUIRED_SCHEMAS")] RequiredSchemas = 5,
   }
 
-  /// <summary>
-  /// Ready indicates whether a resource should be considered ready.
-  /// </summary>
+  /**
+   * <summary>
+   *  Ready indicates whether a resource should be considered ready.
+   * </summary>
+   */
   public enum Ready {
     [pbr::OriginalName("READY_UNSPECIFIED")] Unspecified = 0,
-    /// <summary>
-    /// True means the resource has been observed to be ready.
-    /// </summary>
+    /**
+     * <summary>
+     *  True means the resource has been observed to be ready.
+     * </summary>
+     */
     [pbr::OriginalName("READY_TRUE")] True = 1,
-    /// <summary>
-    /// False means the resource has not been observed to be ready.
-    /// </summary>
+    /**
+     * <summary>
+     *  False means the resource has not been observed to be ready.
+     * </summary>
+     */
     [pbr::OriginalName("READY_FALSE")] False = 2,
   }
 
-  /// <summary>
-  /// Severity of function results.
-  /// </summary>
+  /**
+   * <summary>
+   *  Severity of function results.
+   * </summary>
+   */
   public enum Severity {
     [pbr::OriginalName("SEVERITY_UNSPECIFIED")] Unspecified = 0,
-    /// <summary>
-    /// Fatal results are fatal; subsequent functions may run, but the function
-    /// pipeline run will be considered a failure and the first fatal result will
-    /// be returned as an error.
-    /// </summary>
+    /**
+     * <summary>
+     *  Fatal results are fatal; subsequent functions may run, but the function
+     *  pipeline run will be considered a failure and the first fatal result will
+     *  be returned as an error.
+     * </summary>
+     */
     [pbr::OriginalName("SEVERITY_FATAL")] Fatal = 1,
-    /// <summary>
-    /// Warning results are non-fatal; the entire pipeline will run to completion
-    /// but warning events and debug logs associated with the XR or Operation will
-    /// be emitted.
-    /// </summary>
+    /**
+     * <summary>
+     *  Warning results are non-fatal; the entire pipeline will run to completion
+     *  but warning events and debug logs associated with the XR or Operation will
+     *  be emitted.
+     * </summary>
+     */
     [pbr::OriginalName("SEVERITY_WARNING")] Warning = 2,
-    /// <summary>
-    /// Normal results are emitted as normal events and debug logs associated with
-    /// the XR or operation.
-    /// </summary>
+    /**
+     * <summary>
+     *  Normal results are emitted as normal events and debug logs associated with
+     *  the XR or operation.
+     * </summary>
+     */
     [pbr::OriginalName("SEVERITY_NORMAL")] Normal = 3,
   }
 
-  /// <summary>
-  /// Target of function results and conditions.
-  /// </summary>
+  /**
+   * <summary>
+   *  Target of function results and conditions.
+   * </summary>
+   */
   public enum Target {
-    /// <summary>
-    /// If the target is unspecified, the result targets the XR.
-    /// </summary>
+    /**
+     * <summary>
+     *  If the target is unspecified, the result targets the XR.
+     * </summary>
+     */
     [pbr::OriginalName("TARGET_UNSPECIFIED")] Unspecified = 0,
-    /// <summary>
-    /// Target the XR. Results that target the XR should include detailed, advanced
-    /// information.
-    /// </summary>
+    /**
+     * <summary>
+     *  Target the XR. Results that target the XR should include detailed, advanced
+     *  information.
+     * </summary>
+     */
     [pbr::OriginalName("TARGET_COMPOSITE")] Composite = 1,
-    /// <summary>
-    /// Target the XR and the claim. Results that target the XR and the claim
-    /// should include only end-user friendly information.
-    /// </summary>
+    /**
+     * <summary>
+     *  Target the XR and the claim. Results that target the XR and the claim
+     *  should include only end-user friendly information.
+     * </summary>
+     */
     [pbr::OriginalName("TARGET_COMPOSITE_AND_CLAIM")] CompositeAndClaim = 2,
   }
 
@@ -262,9 +296,11 @@ namespace Apiextensions.Fn.Proto.V1 {
   #endregion
 
   #region Messages
-  /// <summary>
-  /// A RunFunctionRequest requests that the function be run.
-  /// </summary>
+  /**
+   * <summary>
+   *  A RunFunctionRequest requests that the function be run.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class RunFunctionRequest : pb::IMessage<RunFunctionRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -321,9 +357,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "meta" field.</summary>
     public const int MetaFieldNumber = 1;
     private global::Apiextensions.Fn.Proto.V1.RequestMeta meta_;
-    /// <summary>
-    /// Metadata pertaining to this request.
-    /// </summary>
+    /**
+     * <summary>
+     *  Metadata pertaining to this request.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.RequestMeta Meta {
@@ -336,11 +374,13 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "observed" field.</summary>
     public const int ObservedFieldNumber = 2;
     private global::Apiextensions.Fn.Proto.V1.State observed_;
-    /// <summary>
-    /// The observed state prior to invocation of a function pipeline. State passed
-    /// to each function is fresh as of the time the pipeline was invoked, not as
-    /// of the time each function was invoked.
-    /// </summary>
+    /**
+     * <summary>
+     *  The observed state prior to invocation of a function pipeline. State passed
+     *  to each function is fresh as of the time the pipeline was invoked, not as
+     *  of the time each function was invoked.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.State Observed {
@@ -353,18 +393,20 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "desired" field.</summary>
     public const int DesiredFieldNumber = 3;
     private global::Apiextensions.Fn.Proto.V1.State desired_;
-    /// <summary>
-    /// Desired state according to a function pipeline. The state passed to a
-    /// particular function may have been accumulated by previous functions in the
-    /// pipeline.
-    ///
-    /// Note that the desired state must be a partial object with only the fields
-    /// that this function (and its predecessors in the pipeline) wants to have set
-    /// in the object. Copying a non-partial observed state to desired is most
-    /// likely not what you want to do. Leaving out fields that had been returned
-    /// as desired before will result in them being deleted from the objects in the
-    /// cluster.
-    /// </summary>
+    /**
+     * <summary>
+     *  Desired state according to a function pipeline. The state passed to a
+     *  particular function may have been accumulated by previous functions in the
+     *  pipeline.
+     * 
+     *  Note that the desired state must be a partial object with only the fields
+     *  that this function (and its predecessors in the pipeline) wants to have set
+     *  in the object. Copying a non-partial observed state to desired is most
+     *  likely not what you want to do. Leaving out fields that had been returned
+     *  as desired before will result in them being deleted from the objects in the
+     *  cluster.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.State Desired {
@@ -377,10 +419,12 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "input" field.</summary>
     public const int InputFieldNumber = 4;
     private global::Google.Protobuf.WellKnownTypes.Struct input_;
-    /// <summary>
-    /// Optional input specific to this function invocation. A JSON representation
-    /// of the 'input' block of the relevant entry in a function pipeline.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional input specific to this function invocation. A JSON representation
+     *  of the 'input' block of the relevant entry in a function pipeline.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Struct Input {
@@ -393,12 +437,14 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "context" field.</summary>
     public const int ContextFieldNumber = 5;
     private global::Google.Protobuf.WellKnownTypes.Struct context_;
-    /// <summary>
-    /// Optional context. Crossplane may pass arbitrary contextual information to a
-    /// function. A function may also return context in its RunFunctionResponse,
-    /// and that context will be passed to subsequent functions. Crossplane
-    /// discards all context returned by the last function in the pipeline.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional context. Crossplane may pass arbitrary contextual information to a
+     *  function. A function may also return context in its RunFunctionResponse,
+     *  and that context will be passed to subsequent functions. Crossplane
+     *  discards all context returned by the last function in the pipeline.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Struct Context {
@@ -413,17 +459,19 @@ namespace Apiextensions.Fn.Proto.V1 {
     private static readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resources>.Codec _map_extraResources_codec
         = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resources>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForMessage(18, global::Apiextensions.Fn.Proto.V1.Resources.Parser), 50);
     private readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resources> extraResources_ = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resources>();
-    /// <summary>
-    /// Optional resources that the function specified in its requirements. Note
-    /// that resources is a map to Resources, plural. The map key corresponds to
-    /// the key in a RunFunctionResponse's requirements.extra_resources field. If a
-    /// function requested extra resources that did not exist, Crossplane sets
-    /// the map key to an empty Resources message to indicate that it attempted to
-    /// satisfy the request. This field is only populated when the function uses
-    /// extra_resources in its requirements.
-    ///
-    /// Deprecated: Use required_resources instead.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional resources that the function specified in its requirements. Note
+     *  that resources is a map to Resources, plural. The map key corresponds to
+     *  the key in a RunFunctionResponse's requirements.extra_resources field. If a
+     *  function requested extra resources that did not exist, Crossplane sets
+     *  the map key to an empty Resources message to indicate that it attempted to
+     *  satisfy the request. This field is only populated when the function uses
+     *  extra_resources in its requirements.
+     * 
+     *  Deprecated: Use required_resources instead.
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -436,10 +484,12 @@ namespace Apiextensions.Fn.Proto.V1 {
     private static readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Credentials>.Codec _map_credentials_codec
         = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Credentials>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForMessage(18, global::Apiextensions.Fn.Proto.V1.Credentials.Parser), 58);
     private readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Credentials> credentials_ = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Credentials>();
-    /// <summary>
-    /// Optional credentials that this function may use to communicate with an
-    /// external system.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional credentials that this function may use to communicate with an
+     *  external system.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Credentials> Credentials {
@@ -451,15 +501,17 @@ namespace Apiextensions.Fn.Proto.V1 {
     private static readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resources>.Codec _map_requiredResources_codec
         = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resources>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForMessage(18, global::Apiextensions.Fn.Proto.V1.Resources.Parser), 66);
     private readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resources> requiredResources_ = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resources>();
-    /// <summary>
-    /// Optional resources that the function specified in its requirements. Note
-    /// that resources is a map to Resources, plural. The map key corresponds to
-    /// the key in a RunFunctionResponse's requirements.resources field. If a
-    /// function requested required resources that did not exist, Crossplane sets
-    /// the map key to an empty Resources message to indicate that it attempted to
-    /// satisfy the request. This field is only populated when the function uses
-    /// resources in its requirements.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional resources that the function specified in its requirements. Note
+     *  that resources is a map to Resources, plural. The map key corresponds to
+     *  the key in a RunFunctionResponse's requirements.resources field. If a
+     *  function requested required resources that did not exist, Crossplane sets
+     *  the map key to an empty Resources message to indicate that it attempted to
+     *  satisfy the request. This field is only populated when the function uses
+     *  resources in its requirements.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resources> RequiredResources {
@@ -471,13 +523,15 @@ namespace Apiextensions.Fn.Proto.V1 {
     private static readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Schema>.Codec _map_requiredSchemas_codec
         = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Schema>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForMessage(18, global::Apiextensions.Fn.Proto.V1.Schema.Parser), 74);
     private readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Schema> requiredSchemas_ = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Schema>();
-    /// <summary>
-    /// Optional schemas that the function specified in its requirements. The map
-    /// key corresponds to the key in a RunFunctionResponse's requirements.schemas
-    /// field. If a function requested a schema that could not be found, Crossplane
-    /// sets the map key to an empty Schema message to indicate that it attempted
-    /// to satisfy the request.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional schemas that the function specified in its requirements. The map
+     *  key corresponds to the key in a RunFunctionResponse's requirements.schemas
+     *  field. If a function requested a schema that could not be found, Crossplane
+     *  sets the map key to an empty Schema message to indicate that it attempted
+     *  to satisfy the request.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Schema> RequiredSchemas {
@@ -822,9 +876,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// Credentials that a function may use to communicate with an external system.
-  /// </summary>
+  /**
+   * <summary>
+   *  Credentials that a function may use to communicate with an external system.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class Credentials : pb::IMessage<Credentials>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -877,9 +933,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
     /// <summary>Field number for the "credential_data" field.</summary>
     public const int CredentialDataFieldNumber = 1;
-    /// <summary>
-    /// Credential data loaded by Crossplane, for example from a Secret.
-    /// </summary>
+    /**
+     * <summary>
+     *  Credential data loaded by Crossplane, for example from a Secret.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.CredentialData CredentialData {
@@ -1069,9 +1127,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// CredentialData loaded by Crossplane, for example from a Secret.
-  /// </summary>
+  /**
+   * <summary>
+   *  CredentialData loaded by Crossplane, for example from a Secret.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class CredentialData : pb::IMessage<CredentialData>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1259,9 +1319,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// Resources represents the state of several Crossplane resources.
-  /// </summary>
+  /**
+   * <summary>
+   *  Resources represents the state of several Crossplane resources.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class Resources : pb::IMessage<Resources>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1449,9 +1511,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// A RunFunctionResponse contains the result of a function run.
-  /// </summary>
+  /**
+   * <summary>
+   *  A RunFunctionResponse contains the result of a function run.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class RunFunctionResponse : pb::IMessage<RunFunctionResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1506,9 +1570,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "meta" field.</summary>
     public const int MetaFieldNumber = 1;
     private global::Apiextensions.Fn.Proto.V1.ResponseMeta meta_;
-    /// <summary>
-    /// Metadata pertaining to this response.
-    /// </summary>
+    /**
+     * <summary>
+     *  Metadata pertaining to this response.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.ResponseMeta Meta {
@@ -1521,19 +1587,21 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "desired" field.</summary>
     public const int DesiredFieldNumber = 2;
     private global::Apiextensions.Fn.Proto.V1.State desired_;
-    /// <summary>
-    /// Desired state according to a function pipeline. functions may add desired
-    /// state, and may mutate or delete any part of the desired state they are
-    /// concerned with. A function must pass through any part of the desired state
-    /// that it is not concerned with.
-    ///
-    /// Note that the desired state must be a partial object with only the fields
-    /// that this function (and its predecessors in the pipeline) wants to have set
-    /// in the object. Copying a non-partial observed state to desired is most
-    /// likely not what you want to do. Leaving out fields that had been returned
-    /// as desired before will result in them being deleted from the objects in the
-    /// cluster.
-    /// </summary>
+    /**
+     * <summary>
+     *  Desired state according to a function pipeline. functions may add desired
+     *  state, and may mutate or delete any part of the desired state they are
+     *  concerned with. A function must pass through any part of the desired state
+     *  that it is not concerned with.
+     * 
+     *  Note that the desired state must be a partial object with only the fields
+     *  that this function (and its predecessors in the pipeline) wants to have set
+     *  in the object. Copying a non-partial observed state to desired is most
+     *  likely not what you want to do. Leaving out fields that had been returned
+     *  as desired before will result in them being deleted from the objects in the
+     *  cluster.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.State Desired {
@@ -1548,9 +1616,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     private static readonly pb::FieldCodec<global::Apiextensions.Fn.Proto.V1.Result> _repeated_results_codec
         = pb::FieldCodec.ForMessage(26, global::Apiextensions.Fn.Proto.V1.Result.Parser);
     private readonly pbc::RepeatedField<global::Apiextensions.Fn.Proto.V1.Result> results_ = new pbc::RepeatedField<global::Apiextensions.Fn.Proto.V1.Result>();
-    /// <summary>
-    /// Results of the function run. Results are used for observability purposes.
-    /// </summary>
+    /**
+     * <summary>
+     *  Results of the function run. Results are used for observability purposes.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Apiextensions.Fn.Proto.V1.Result> Results {
@@ -1560,10 +1630,12 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "context" field.</summary>
     public const int ContextFieldNumber = 4;
     private global::Google.Protobuf.WellKnownTypes.Struct context_;
-    /// <summary>
-    /// Optional context to be passed to the next function in the pipeline as part
-    /// of the RunFunctionRequest. Dropped on the last function in the pipeline.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional context to be passed to the next function in the pipeline as part
+     *  of the RunFunctionRequest. Dropped on the last function in the pipeline.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Struct Context {
@@ -1576,9 +1648,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "requirements" field.</summary>
     public const int RequirementsFieldNumber = 5;
     private global::Apiextensions.Fn.Proto.V1.Requirements requirements_;
-    /// <summary>
-    /// Requirements that must be satisfied for this function to run successfully.
-    /// </summary>
+    /**
+     * <summary>
+     *  Requirements that must be satisfied for this function to run successfully.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.Requirements Requirements {
@@ -1593,12 +1667,14 @@ namespace Apiextensions.Fn.Proto.V1 {
     private static readonly pb::FieldCodec<global::Apiextensions.Fn.Proto.V1.Condition> _repeated_conditions_codec
         = pb::FieldCodec.ForMessage(50, global::Apiextensions.Fn.Proto.V1.Condition.Parser);
     private readonly pbc::RepeatedField<global::Apiextensions.Fn.Proto.V1.Condition> conditions_ = new pbc::RepeatedField<global::Apiextensions.Fn.Proto.V1.Condition>();
-    /// <summary>
-    /// Status conditions to be applied to the XR. Conditions may also optionally
-    /// be applied to the XR's associated claim.
-    ///
-    /// Conditions are only used for composition. They're ignored by Operations.
-    /// </summary>
+    /**
+     * <summary>
+     *  Status conditions to be applied to the XR. Conditions may also optionally
+     *  be applied to the XR's associated claim.
+     * 
+     *  Conditions are only used for composition. They're ignored by Operations.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Apiextensions.Fn.Proto.V1.Condition> Conditions {
@@ -1608,11 +1684,13 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "output" field.</summary>
     public const int OutputFieldNumber = 7;
     private global::Google.Protobuf.WellKnownTypes.Struct output_;
-    /// <summary>
-    /// Optional output specific to this function invocation.
-    ///
-    /// Only Operations use function output. XRs will discard any function output.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional output specific to this function invocation.
+     * 
+     *  Only Operations use function output. XRs will discard any function output.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Struct Output {
@@ -1932,9 +2010,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// RequestMeta contains metadata pertaining to a RunFunctionRequest.
-  /// </summary>
+  /**
+   * <summary>
+   *  RequestMeta contains metadata pertaining to a RunFunctionRequest.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class RequestMeta : pb::IMessage<RequestMeta>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1984,10 +2064,12 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "tag" field.</summary>
     public const int TagFieldNumber = 1;
     private string tag_ = "";
-    /// <summary>
-    /// An opaque string identifying a request. Requests with identical tags will
-    /// be otherwise identical.
-    /// </summary>
+    /**
+     * <summary>
+     *  An opaque string identifying a request. Requests with identical tags will
+     *  be otherwise identical.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Tag {
@@ -2002,11 +2084,13 @@ namespace Apiextensions.Fn.Proto.V1 {
     private static readonly pb::FieldCodec<global::Apiextensions.Fn.Proto.V1.Capability> _repeated_capabilities_codec
         = pb::FieldCodec.ForEnum(18, x => (int) x, x => (global::Apiextensions.Fn.Proto.V1.Capability) x);
     private readonly pbc::RepeatedField<global::Apiextensions.Fn.Proto.V1.Capability> capabilities_ = new pbc::RepeatedField<global::Apiextensions.Fn.Proto.V1.Capability>();
-    /// <summary>
-    /// Capabilities supported by this version of Crossplane. Functions may use
-    /// this to determine whether Crossplane will honor certain fields in their
-    /// response, or populate certain fields in their request.
-    /// </summary>
+    /**
+     * <summary>
+     *  Capabilities supported by this version of Crossplane. Functions may use
+     *  this to determine whether Crossplane will honor certain fields in their
+     *  response, or populate certain fields in their request.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Apiextensions.Fn.Proto.V1.Capability> Capabilities {
@@ -2170,9 +2254,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// Requirements that must be satisfied for a function to run successfully.
-  /// </summary>
+  /**
+   * <summary>
+   *  Requirements that must be satisfied for a function to run successfully.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class Requirements : pb::IMessage<Requirements>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2225,12 +2311,14 @@ namespace Apiextensions.Fn.Proto.V1 {
     private static readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.ResourceSelector>.Codec _map_extraResources_codec
         = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.ResourceSelector>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForMessage(18, global::Apiextensions.Fn.Proto.V1.ResourceSelector.Parser), 10);
     private readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.ResourceSelector> extraResources_ = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.ResourceSelector>();
-    /// <summary>
-    /// Resources that this function requires. The map key uniquely identifies the
-    /// group of resources.
-    ///
-    /// Deprecated: Use resources instead.
-    /// </summary>
+    /**
+     * <summary>
+     *  Resources that this function requires. The map key uniquely identifies the
+     *  group of resources.
+     * 
+     *  Deprecated: Use resources instead.
+     * </summary>
+     */
     [global::System.ObsoleteAttribute]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2243,10 +2331,12 @@ namespace Apiextensions.Fn.Proto.V1 {
     private static readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.ResourceSelector>.Codec _map_resources_codec
         = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.ResourceSelector>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForMessage(18, global::Apiextensions.Fn.Proto.V1.ResourceSelector.Parser), 18);
     private readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.ResourceSelector> resources_ = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.ResourceSelector>();
-    /// <summary>
-    /// Resources that this function requires. The map key uniquely identifies the
-    /// group of resources.
-    /// </summary>
+    /**
+     * <summary>
+     *  Resources that this function requires. The map key uniquely identifies the
+     *  group of resources.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.ResourceSelector> Resources {
@@ -2258,10 +2348,12 @@ namespace Apiextensions.Fn.Proto.V1 {
     private static readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.SchemaSelector>.Codec _map_schemas_codec
         = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.SchemaSelector>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForMessage(18, global::Apiextensions.Fn.Proto.V1.SchemaSelector.Parser), 26);
     private readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.SchemaSelector> schemas_ = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.SchemaSelector>();
-    /// <summary>
-    /// Schemas that this function requires. The map key uniquely identifies the
-    /// schema request.
-    /// </summary>
+    /**
+     * <summary>
+     *  Schemas that this function requires. The map key uniquely identifies the
+     *  schema request.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.SchemaSelector> Schemas {
@@ -2427,9 +2519,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// SchemaSelector identifies a resource kind whose OpenAPI schema is requested.
-  /// </summary>
+  /**
+   * <summary>
+   *  SchemaSelector identifies a resource kind whose OpenAPI schema is requested.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SchemaSelector : pb::IMessage<SchemaSelector>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2479,9 +2573,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "api_version" field.</summary>
     public const int ApiVersionFieldNumber = 1;
     private string apiVersion_ = "";
-    /// <summary>
-    /// API version of the resource kind, e.g. "example.org/v1".
-    /// </summary>
+    /**
+     * <summary>
+     *  API version of the resource kind, e.g. "example.org/v1".
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ApiVersion {
@@ -2494,9 +2590,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "kind" field.</summary>
     public const int KindFieldNumber = 2;
     private string kind_ = "";
-    /// <summary>
-    /// Kind of resource, e.g. "MyResource".
-    /// </summary>
+    /**
+     * <summary>
+     *  Kind of resource, e.g. "MyResource".
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Kind {
@@ -2671,9 +2769,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// Schema represents the OpenAPI schema for a resource kind.
-  /// </summary>
+  /**
+   * <summary>
+   *  Schema represents the OpenAPI schema for a resource kind.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class Schema : pb::IMessage<Schema>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2722,11 +2822,13 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "openapi_v3" field.</summary>
     public const int OpenapiV3FieldNumber = 1;
     private global::Google.Protobuf.WellKnownTypes.Struct openapiV3_;
-    /// <summary>
-    /// The OpenAPI v3 schema of the resource kind as unstructured JSON.
-    /// For CRDs this is the spec.versions[].schema.openAPIV3Schema field.
-    /// Empty if Crossplane could not find a schema for the requested kind.
-    /// </summary>
+    /**
+     * <summary>
+     *  The OpenAPI v3 schema of the resource kind as unstructured JSON.
+     *  For CRDs this is the spec.versions[].schema.openAPIV3Schema field.
+     *  Empty if Crossplane could not find a schema for the requested kind.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Struct OpenapiV3 {
@@ -2886,9 +2988,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// ResourceSelector selects a group of resources, either by name or by label.
-  /// </summary>
+  /**
+   * <summary>
+   *  ResourceSelector selects a group of resources, either by name or by label.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ResourceSelector : pb::IMessage<ResourceSelector>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2948,9 +3052,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "api_version" field.</summary>
     public const int ApiVersionFieldNumber = 1;
     private string apiVersion_ = "";
-    /// <summary>
-    /// API version of resources to select.
-    /// </summary>
+    /**
+     * <summary>
+     *  API version of resources to select.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ApiVersion {
@@ -2963,9 +3069,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "kind" field.</summary>
     public const int KindFieldNumber = 2;
     private string kind_ = "";
-    /// <summary>
-    /// Kind of resources to select.
-    /// </summary>
+    /**
+     * <summary>
+     *  Kind of resources to select.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Kind {
@@ -2977,9 +3085,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
     /// <summary>Field number for the "match_name" field.</summary>
     public const int MatchNameFieldNumber = 3;
-    /// <summary>
-    /// Match the resource with this name.
-    /// </summary>
+    /**
+     * <summary>
+     *  Match the resource with this name.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string MatchName {
@@ -3006,9 +3116,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
     /// <summary>Field number for the "match_labels" field.</summary>
     public const int MatchLabelsFieldNumber = 4;
-    /// <summary>
-    /// Match all resources with these labels.
-    /// </summary>
+    /**
+     * <summary>
+     *  Match all resources with these labels.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.MatchLabels MatchLabels {
@@ -3024,11 +3136,13 @@ namespace Apiextensions.Fn.Proto.V1 {
     private readonly static string NamespaceDefaultValue = "";
 
     private string namespace_;
-    /// <summary>
-    /// Match resources in this namespace. Omit namespace to match cluster scoped
-    /// resources, or to match namespaced resources by labels across all
-    /// namespaces.
-    /// </summary>
+    /**
+     * <summary>
+     *  Match resources in this namespace. Omit namespace to match cluster scoped
+     *  resources, or to match namespaced resources by labels across all
+     *  namespaces.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Namespace {
@@ -3326,9 +3440,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// MatchLabels defines a set of labels to match resources against.
-  /// </summary>
+  /**
+   * <summary>
+   *  MatchLabels defines a set of labels to match resources against.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class MatchLabels : pb::IMessage<MatchLabels>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3516,9 +3632,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// ResponseMeta contains metadata pertaining to a RunFunctionResponse.
-  /// </summary>
+  /**
+   * <summary>
+   *  ResponseMeta contains metadata pertaining to a RunFunctionResponse.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ResponseMeta : pb::IMessage<ResponseMeta>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3568,10 +3686,12 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "tag" field.</summary>
     public const int TagFieldNumber = 1;
     private string tag_ = "";
-    /// <summary>
-    /// An opaque string identifying the content of the request. Must match the
-    /// meta.tag of the corresponding RunFunctionRequest.
-    /// </summary>
+    /**
+     * <summary>
+     *  An opaque string identifying the content of the request. Must match the
+     *  meta.tag of the corresponding RunFunctionRequest.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Tag {
@@ -3584,11 +3704,13 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "ttl" field.</summary>
     public const int TtlFieldNumber = 2;
     private global::Google.Protobuf.WellKnownTypes.Duration ttl_;
-    /// <summary>
-    /// Time-to-live of this response. Crossplane will call the function again when
-    /// the TTL expires. Crossplane may cache the response to avoid calling the
-    /// function again until the TTL expires.
-    /// </summary>
+    /**
+     * <summary>
+     *  Time-to-live of this response. Crossplane will call the function again when
+     *  the TTL expires. Crossplane may cache the response to avoid calling the
+     *  function again until the TTL expires.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Duration Ttl {
@@ -3772,9 +3894,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// State of the XR (XR) and any resources.
-  /// </summary>
+  /**
+   * <summary>
+   *  State of the XR (XR) and any resources.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class State : pb::IMessage<State>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3824,9 +3948,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "composite" field.</summary>
     public const int CompositeFieldNumber = 1;
     private global::Apiextensions.Fn.Proto.V1.Resource composite_;
-    /// <summary>
-    /// The state of the XR (XR).
-    /// </summary>
+    /**
+     * <summary>
+     *  The state of the XR (XR).
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.Resource Composite {
@@ -3841,11 +3967,13 @@ namespace Apiextensions.Fn.Proto.V1 {
     private static readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resource>.Codec _map_resources_codec
         = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resource>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForMessage(18, global::Apiextensions.Fn.Proto.V1.Resource.Parser), 18);
     private readonly pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resource> resources_ = new pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resource>();
-    /// <summary>
-    /// The state of any other resources. In composition functions these are the
-    /// composed resources. In operation functions they're arbitrary resources that
-    /// the operation wants to create or update.
-    /// </summary>
+    /**
+     * <summary>
+     *  The state of any other resources. In composition functions these are the
+     *  composed resources. In operation functions they're arbitrary resources that
+     *  the operation wants to create or update.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, global::Apiextensions.Fn.Proto.V1.Resource> Resources {
@@ -4016,9 +4144,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// A Resource represents the state of a Kubernetes resource.
-  /// </summary>
+  /**
+   * <summary>
+   *  A Resource represents the state of a Kubernetes resource.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class Resource : pb::IMessage<Resource>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4069,23 +4199,25 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "resource" field.</summary>
     public const int Resource_FieldNumber = 1;
     private global::Google.Protobuf.WellKnownTypes.Struct resource_;
-    /// <summary>
-    /// The JSON representation of the resource.
-    ///
-    /// * Crossplane will set this field in a RunFunctionRequest to the entire
-    /// observed state of a resource - including its metadata, spec, and status.
-    ///
-    /// * A function should set this field in a RunFunctionRequest to communicate
-    /// the desired state of the resource.
-    ///
-    /// * A function may only specify the desired status of a XR - not its metadata
-    /// or spec. A function should not return desired metadata or spec for a XR.
-    /// This will be ignored.
-    ///
-    /// * A function may not specify the desired status of any other resource -
-    /// e.g. composed resources. It may only specify their metadata and spec.
-    /// Status will be ignored.
-    /// </summary>
+    /**
+     * <summary>
+     *  The JSON representation of the resource.
+     * 
+     *  * Crossplane will set this field in a RunFunctionRequest to the entire
+     *  observed state of a resource - including its metadata, spec, and status.
+     * 
+     *  * A function should set this field in a RunFunctionRequest to communicate
+     *  the desired state of the resource.
+     * 
+     *  * A function may only specify the desired status of a XR - not its metadata
+     *  or spec. A function should not return desired metadata or spec for a XR.
+     *  This will be ignored.
+     * 
+     *  * A function may not specify the desired status of any other resource -
+     *  e.g. composed resources. It may only specify their metadata and spec.
+     *  Status will be ignored.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Google.Protobuf.WellKnownTypes.Struct Resource_ {
@@ -4100,22 +4232,24 @@ namespace Apiextensions.Fn.Proto.V1 {
     private static readonly pbc::MapField<string, pb::ByteString>.Codec _map_connectionDetails_codec
         = new pbc::MapField<string, pb::ByteString>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForBytes(18, pb::ByteString.Empty), 18);
     private readonly pbc::MapField<string, pb::ByteString> connectionDetails_ = new pbc::MapField<string, pb::ByteString>();
-    /// <summary>
-    /// The resource's connection details.
-    ///
-    /// * Crossplane will set this field in a RunFunctionRequest to communicate the
-    /// the observed connection details of a composite or composed resource.
-    ///
-    /// * A function should set this field in a RunFunctionResponse to indicate the
-    /// desired connection details of legacy XRs. For modern XRs, this will be ignored.
-    ///
-    /// * A function should not set this field in a RunFunctionResponse to indicate
-    /// the desired connection details of a composed resource. This will be
-    /// ignored.
-    ///
-    /// Connection details are only used for composition. They're ignored by
-    /// Operations.
-    /// </summary>
+    /**
+     * <summary>
+     *  The resource's connection details.
+     * 
+     *  * Crossplane will set this field in a RunFunctionRequest to communicate the
+     *  the observed connection details of a composite or composed resource.
+     * 
+     *  * A function should set this field in a RunFunctionResponse to indicate the
+     *  desired connection details of legacy XRs. For modern XRs, this will be ignored.
+     * 
+     *  * A function should not set this field in a RunFunctionResponse to indicate
+     *  the desired connection details of a composed resource. This will be
+     *  ignored.
+     * 
+     *  Connection details are only used for composition. They're ignored by
+     *  Operations.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, pb::ByteString> ConnectionDetails {
@@ -4125,21 +4259,23 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "ready" field.</summary>
     public const int ReadyFieldNumber = 3;
     private global::Apiextensions.Fn.Proto.V1.Ready ready_ = global::Apiextensions.Fn.Proto.V1.Ready.Unspecified;
-    /// <summary>
-    /// Ready indicates whether the resource should be considered ready.
-    ///
-    /// * Crossplane will never set this field in a RunFunctionRequest.
-    ///
-    /// * A function should set this field to READY_TRUE in a RunFunctionResponse
-    /// to indicate that a desired resource is ready.
-    ///
-    /// * A function should set this field to READY_TRUE in a RunFunctionResponse
-    /// to indicate that a desired XR is ready. This overwrites the standard
-    /// readiness detection that determines the ready state of the composite by the
-    /// ready state of the composed resources.
-    ///
-    /// Ready is only used for composition. It's ignored by Operations.
-    /// </summary>
+    /**
+     * <summary>
+     *  Ready indicates whether the resource should be considered ready.
+     * 
+     *  * Crossplane will never set this field in a RunFunctionRequest.
+     * 
+     *  * A function should set this field to READY_TRUE in a RunFunctionResponse
+     *  to indicate that a desired resource is ready.
+     * 
+     *  * A function should set this field to READY_TRUE in a RunFunctionResponse
+     *  to indicate that a desired XR is ready. This overwrites the standard
+     *  readiness detection that determines the ready state of the composite by the
+     *  ready state of the composed resources.
+     * 
+     *  Ready is only used for composition. It's ignored by Operations.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.Ready Ready {
@@ -4337,9 +4473,11 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// A Result of running a function.
-  /// </summary>
+  /**
+   * <summary>
+   *  A Result of running a function.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class Result : pb::IMessage<Result>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4393,9 +4531,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "severity" field.</summary>
     public const int SeverityFieldNumber = 1;
     private global::Apiextensions.Fn.Proto.V1.Severity severity_ = global::Apiextensions.Fn.Proto.V1.Severity.Unspecified;
-    /// <summary>
-    /// Severity of this result.
-    /// </summary>
+    /**
+     * <summary>
+     *  Severity of this result.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.Severity Severity {
@@ -4408,9 +4548,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "message" field.</summary>
     public const int MessageFieldNumber = 2;
     private string message_ = "";
-    /// <summary>
-    /// Human-readable details about the result.
-    /// </summary>
+    /**
+     * <summary>
+     *  Human-readable details about the result.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Message {
@@ -4425,10 +4567,12 @@ namespace Apiextensions.Fn.Proto.V1 {
     private readonly static string ReasonDefaultValue = "";
 
     private string reason_;
-    /// <summary>
-    /// Optional PascalCase, machine-readable reason for this result. If omitted,
-    /// the value will be ComposeResources.
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional PascalCase, machine-readable reason for this result. If omitted,
+     *  the value will be ComposeResources.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Reason {
@@ -4455,9 +4599,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     private readonly static global::Apiextensions.Fn.Proto.V1.Target TargetDefaultValue = global::Apiextensions.Fn.Proto.V1.Target.Unspecified;
 
     private global::Apiextensions.Fn.Proto.V1.Target target_;
-    /// <summary>
-    /// The resources this result targets.
-    /// </summary>
+    /**
+     * <summary>
+     *  The resources this result targets.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.Target Target {
@@ -4693,12 +4839,14 @@ namespace Apiextensions.Fn.Proto.V1 {
 
   }
 
-  /// <summary>
-  /// Status condition to be applied to the XR. Condition may also optionally be
-  /// applied to the XR's associated claim. For detailed information on proper
-  /// usage of status conditions, please see
-  /// https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#typical-status-properties.
-  /// </summary>
+  /**
+   * <summary>
+   *  Status condition to be applied to the XR. Condition may also optionally be
+   *  applied to the XR's associated claim. For detailed information on proper
+   *  usage of status conditions, please see
+   *  https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#typical-status-properties.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class Condition : pb::IMessage<Condition>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4753,9 +4901,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "type" field.</summary>
     public const int TypeFieldNumber = 1;
     private string type_ = "";
-    /// <summary>
-    /// Type of condition in PascalCase.
-    /// </summary>
+    /**
+     * <summary>
+     *  Type of condition in PascalCase.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Type {
@@ -4768,9 +4918,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "status" field.</summary>
     public const int StatusFieldNumber = 2;
     private global::Apiextensions.Fn.Proto.V1.Status status_ = global::Apiextensions.Fn.Proto.V1.Status.ConditionUnspecified;
-    /// <summary>
-    /// Status of the condition.
-    /// </summary>
+    /**
+     * <summary>
+     *  Status of the condition.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.Status Status {
@@ -4783,13 +4935,15 @@ namespace Apiextensions.Fn.Proto.V1 {
     /// <summary>Field number for the "reason" field.</summary>
     public const int ReasonFieldNumber = 3;
     private string reason_ = "";
-    /// <summary>
-    /// Reason contains a programmatic identifier indicating the reason for the
-    /// condition's last transition. Producers of specific condition types may
-    /// define expected values and meanings for this field, and whether the values
-    /// are considered a guaranteed API. The value should be a PascalCase string.
-    /// This field may not be empty.
-    /// </summary>
+    /**
+     * <summary>
+     *  Reason contains a programmatic identifier indicating the reason for the
+     *  condition's last transition. Producers of specific condition types may
+     *  define expected values and meanings for this field, and whether the values
+     *  are considered a guaranteed API. The value should be a PascalCase string.
+     *  This field may not be empty.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Reason {
@@ -4804,10 +4958,12 @@ namespace Apiextensions.Fn.Proto.V1 {
     private readonly static string MessageDefaultValue = "";
 
     private string message_;
-    /// <summary>
-    /// Message is a human readable message indicating details about the
-    /// transition. This may be an empty string.
-    /// </summary>
+    /**
+     * <summary>
+     *  Message is a human readable message indicating details about the
+     *  transition. This may be an empty string.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Message {
@@ -4834,9 +4990,11 @@ namespace Apiextensions.Fn.Proto.V1 {
     private readonly static global::Apiextensions.Fn.Proto.V1.Target TargetDefaultValue = global::Apiextensions.Fn.Proto.V1.Target.Unspecified;
 
     private global::Apiextensions.Fn.Proto.V1.Target target_;
-    /// <summary>
-    /// The resources this condition targets.
-    /// </summary>
+    /**
+     * <summary>
+     *  The resources this condition targets.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Apiextensions.Fn.Proto.V1.Target Target {
