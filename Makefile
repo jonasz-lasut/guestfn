@@ -20,6 +20,8 @@ PROJECT_NAME := guestfn
 PROJECT_REPO := github.com/jonasz-lasut/$(PROJECT_NAME)
 # The runtime image's platforms; the suite builds the host's only.
 PLATFORMS ?= linux_amd64 linux_arm64
+# restored build submodule's default
+LOCAL_XPKG_DIGEST ?= sha256:0000000000000000000000000000000000000000000000000000000000000000
 
 ifeq (,$(wildcard build/makelib/common.mk))
 $(error the crossplane build submodule is missing: run git submodule update --init)
