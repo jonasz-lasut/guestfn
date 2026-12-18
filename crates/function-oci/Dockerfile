@@ -7,13 +7,13 @@
 # CI publishes, both pinned by checksum. The pod needs /dev/kvm
 # (docs/oci/install.md).
 ARG RUST_VERSION=1
-ARG FIRECRACKER_VERSION=v1.18.0
+ARG FIRECRACKER_VERSION=v1.19.0
 # The checksums of firecracker-${FIRECRACKER_VERSION}-<arch>.tgz. Renovate
 # moves each with a version beside it: the amd64 one with the version line,
 # the arm64 one with the marker over it, which states the version once more.
-ARG FIRECRACKER_SHA256_AMD64=1ac8eec866dd5eea14efecf6323e22b23eea24054545338a5b34bc5bca6623cd
-# renovate: firecracker v1.18.0 arm64
-ARG FIRECRACKER_SHA256_ARM64=2a6130ff0338901ff9d7fbd73ce046c6b1c6123889dc84a34d678aa53bd0c0c2
+ARG FIRECRACKER_SHA256_AMD64=400ed33374acad0ab938d0462bfcc4b86a972ea0ae36c8caaab2cf9dc9df5d4a
+# renovate: firecracker v1.19.0 arm64
+ARG FIRECRACKER_SHA256_ARM64=73ff6d342a3a318c8c233325dbcbc422ee40713ea174d53c190bf76cd2f6d19d
 # The kernel: firecracker-ci/<ci>/<arch>/vmlinux-<version> in Firecracker's
 # artifact bucket (https://s3.amazonaws.com/spec.ccfc.min), the microvm
 # kernel its CI builds from Amazon Linux (6.18 since Firecracker 1.16.1),
