@@ -1,2 +1,2 @@
 componentize-py==0.25.1
-protobuf==7.37.0
+protobuf==7.37.1
