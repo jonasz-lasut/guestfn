@@ -91,7 +91,7 @@ jobs:
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           # renovate: datasource=github-releases depName=lycheeverse/lychee extractVersion=^lychee-(?<version>v.+)$
-          lycheeVersion: v0.24.2
+          lycheeVersion: v0.25.0
           args: >-
             --offline
             --include-fragments
