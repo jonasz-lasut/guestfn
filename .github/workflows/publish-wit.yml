@@ -41,8 +41,8 @@ jobs:
       # Installed from the release binary and checked against its digest
       # rather than through cargo-binstall's install script.
       # renovate: release-asset depName=bytecodealliance/wasm-pkg-tools
-      WKG_VERSION: v0.16.3
-      WKG_SHA256: 6ab856bc447325e3ced12708af76357f31f8d4222208e2ae27371233dcb3a5f1
+      WKG_VERSION: v0.16.4
+      WKG_SHA256: f62a6f909eac8d9a55bc58baa117625c52d00e9f2f763ab5b94868c722c5038e
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
